@@ -183,7 +183,7 @@
                     <!-- Statistik Ringkas -->
                     <div class="grid grid-cols-3 gap-4 pt-6 max-w-md mx-auto lg:mx-0 border-t border-slate-200/80">
                         <div>
-                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy">25+</div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy">26+</div>
                             <div class="text-xs sm:text-sm text-slate-500">Karya Digital</div>
                         </div>
                         <div>
@@ -236,7 +236,7 @@
                         <i data-lucide="globe" class="w-5 h-5"></i>
                     </div>
                     <h3 class="font-display font-bold text-navy text-base mb-1">Aplikasi Web &amp; Dasbor</h3>
-                    <p class="text-sm text-slate-600">Sistem informasi, chatbot AI, dan visualisasi data interaktif untuk pengambilan keputusan.</p>
+                    <p class="text-sm text-slate-600">Sistem informasi, portal AI, chatbot, dan visualisasi data interaktif untuk pengambilan keputusan.</p>
                 </div>
                 <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-tosca/40 hover:bg-white hover:shadow-md transition-all">
                     <div class="w-11 h-11 rounded-xl bg-tosca/10 text-tosca flex items-center justify-center mb-4">
@@ -305,7 +305,7 @@
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
                         <input id="search-input"
                                type="text"
-                               placeholder="Cari (misal: RPJMD, NTT, Vibe)..."
+                               placeholder="Cari (misal: NotebookLM, RPJMD, NTT)..."
                                class="w-full pl-11 pr-10 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all">
                         <button id="clear-search" type="button" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy" aria-label="Hapus pencarian">
                             <i data-lucide="x" class="w-4 h-4"></i>
@@ -313,7 +313,7 @@
                     </div>
                 </div>
                 <div class="flex items-center justify-between text-xs text-slate-500 px-1 pt-1 border-t border-slate-100">
-                    <span id="project-count">Menampilkan 25 proyek</span>
+                    <span id="project-count">Menampilkan 26 proyek</span>
                     <span>Arahkan kursor pada kartu untuk efek 3D</span>
                 </div>
             </div>
@@ -353,8 +353,8 @@
                     </p>
 
                     <div class="space-y-3 pt-2">
-                        <!-- EDIT DI SINI: Ganti 6285172481940 dengan nomor WhatsApp Anda -->
-                        <a href="https://wa.me/6285172481940?text=Halo%20Pak%20Agung,%20saya%20tertarik%20untuk%20berdiskusi%20tentang%20portofolio%20dan%20kolaborasi."
+                        <!-- EDIT DI SINI: Ganti 6281234567890 dengan nomor WhatsApp Anda -->
+                        <a href="https://wa.me/6281234567890?text=Halo%20Pak%20Agung,%20saya%20tertarik%20untuk%20berdiskusi%20tentang%20portofolio%20dan%20kolaborasi."
                            target="_blank" rel="noopener noreferrer"
                            class="flex items-center justify-between p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 hover:bg-emerald-600 hover:text-white transition-all group">
                             <div class="flex items-center gap-3.5">
@@ -487,9 +487,20 @@
             }
         }
 
-        // 1. DATA 25 PROYEK LENGKAP
+        // 1. DATA 26 PROYEK LENGKAP
         const projects = [
             // === A. Aplikasi Web & Dasbor Interaktif ===
+            {
+                title: "Portal Koleksi NotebookLM: RAD PTPM 2026–2030 NTT",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                badge: "BARU",
+                description: "Portal hub navigasi interaktif yang menghimpun 5 modul NotebookLM RAD PTPM 2026–2030 NTT: Masterplan 9 Kab/Kota, Dasbor Eksekutif, Simulator Pembiayaan, Navigator Hexahelix, dan Sistem Peringatan Dini One Health.",
+                link: "portal_koleksi_notebooklm.html",
+                actionText: "Buka Portal",
+                image: "https://placehold.co/600x380/0D9488/FFFFFF?text=Portal+Koleksi+NotebookLM",
+                accent: "from-tosca to-modernPurple"
+            },
             {
                 title: "LENTERA SIMATA v2",
                 category: "web",
@@ -782,7 +793,7 @@
             let activeFilter = 'all';
             let searchQuery = '';
 
-            // Smooth scroll eksplisit untuk semua tombol navigasi (#beranda, #portofolio, #keahlian, #kontak)
+            // Smooth scroll eksplisit untuk semua tombol navigasi
             document.querySelectorAll('a.nav-link[href^="#"]').forEach(link => {
                 link.addEventListener('click', function (e) {
                     const targetId = this.getAttribute('href').substring(1);

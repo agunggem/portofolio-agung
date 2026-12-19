@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub Navigasi RAD PTPM 2026–2030 NTT (NotebookLM) | Ir. R. Agung Eko Pitono, MT</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        royal: '#1E3A8A',
+                        tosca: '#0D9488',
+                        amberGold: '#D97706',
+                        modernPurple: '#7C3AED',
+                        canvasBg: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        /* Latar belakang gradient mesh bergerak lembut */
+        .hero-mesh {
+            background-color: #F8FAFC;
+            background-image:
+                radial-gradient(at 12% 18%, rgba(30, 58, 138, 0.13) 0px, transparent 52%),
+                radial-gradient(at 88% 20%, rgba(13, 148, 136, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(124, 58, 237, 0.11) 0px, transparent 52%),
+                radial-gradient(at 90% 85%, rgba(217, 119, 6, 0.10) 0px, transparent 48%);
+            background-size: 200% 200%;
+            animation: meshMove 16s ease-in-out infinite alternate;
+        }
+        @keyframes meshMove {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 20% 100%; }
+        }
+
+        /* Efek 3D Tilt & Elevasi Kartu */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+            will-change: transform;
+        }
+        .tilt-card:hover {
+            box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        /* Animasi Floating Blob */
+        .float-slow {
+            animation: floatSlow 9s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(3deg); }
+        }
+
+        /* Animasi Toast */
+        .toast-enter {
+            transform: translateY(16px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .toast-enter.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Scrollbar halus */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    </style>
+</head>
+<body class="bg-canvasBg text-slate-800 antialiased overflow-x-hidden selection:bg-tosca/20 selection:text-navy">
+
+    <!-- ==========================================
+         HEADER NAVIGASI (Sticky Glassmorphism)
+    =========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+            <a href="#beranda" class="nav-link flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy via-royal to-modernPurple flex items-center justify-center text-white font-display font-extrabold text-lg shadow-md group-hover:scale-105 transition-transform">
+                    AP
+                </div>
+                <div class="leading-tight">
+                    <div class="font-display font-bold text-navy text-sm sm:text-base">Hub RAD PTPM 2026–2030 NTT</div>
+                    <div class="text-[11px] sm:text-xs text-tosca font-medium">Ir. R. Agung Eko Pitono, MT</div>
+                </div>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#beranda" class="nav-link hover:text-royal transition-colors">Beranda</a>
+                <a href="#koleksi" class="nav-link hover:text-royal transition-colors">Koleksi (5)</a>
+                <a href="#panduan" class="nav-link hover:text-royal transition-colors">Cara Akses</a>
+                <button id="open-editor-header" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-100 text-navy hover:bg-navy hover:text-white transition-all text-xs font-semibold">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    Edit Teks Kartu
+                </button>
+            </nav>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl text-navy hover:bg-slate-100 transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pb-4 pt-2 space-y-2 shadow-lg">
+            <a href="#beranda" class="nav-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Beranda</a>
+            <a href="#koleksi" class="nav-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Koleksi Notebook (5)</a>
+            <a href="#panduan" class="nav-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Cara Akses</a>
+            <button id="open-editor-mobile" type="button" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy text-white font-medium text-sm mt-2">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+                Edit Judul &amp; Deskripsi Kartu
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION
+    =========================================== -->
+    <section id="beranda" class="relative hero-mesh pt-28 pb-20 md:pt-36 md:pb-24 overflow-hidden">
+        <!-- Partikel Geometris Halus -->
+        <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+
+        <!-- Ornamen Blur -->
+        <div class="absolute top-16 right-8 w-72 h-72 bg-modernPurple/10 rounded-full blur-3xl pointer-events-none float-slow"></div>
+        <div class="absolute bottom-8 left-8 w-80 h-80 bg-tosca/10 rounded-full blur-3xl pointer-events-none float-slow" style="animation-delay: -4s;"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-slate-200 shadow-sm text-xs sm:text-sm font-semibold text-royal mb-6">
+                <span class="w-2.5 h-2.5 rounded-full bg-tosca animate-pulse"></span>
+                Masterplan 9 Kabupaten/Kota NTT &bull; 1 Portal Utama + 4 Aplikasi DSS
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-navy leading-[1.12] tracking-tight mb-5">
+                Hub Navigasi <span class="bg-gradient-to-r from-royal via-tosca to-modernPurple bg-clip-text text-transparent">RAD PTPM 2026–2030</span> NTT
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed mb-8">
+                Ruang kerja digital terpadu berbasis <strong>NotebookLM</strong> oleh <strong>Ir. R. Agung Eko Pitono, MT</strong>. Mengintegrasikan basis data 9 kabupaten/kota di Nusa Tenggara Timur beserta 4 aplikasi <em>Decision Support System (DSS)</em> interaktif untuk penanggulangan terpadu penyakit menular.
+            </p>
+
+            <!-- Tombol Aksi -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+                <a href="#koleksi" class="nav-link inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-navy via-royal to-modernPurple text-white font-semibold text-sm sm:text-base shadow-lg shadow-royal/25 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    Jelajahi Portal &amp; 4 Artefak
+                </a>
+                <a href="#panduan" class="nav-link inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-navy border border-slate-300 font-semibold text-sm sm:text-base hover:border-tosca hover:text-tosca shadow-sm hover:-translate-y-0.5 transition-all">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    Cara Menggunakan
+                </a>
+            </div>
+
+            <!-- 3 Kartu Statistik Ringkas -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                <div class="bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl p-4 shadow-sm flex items-center gap-4 text-left">
+                    <div class="w-11 h-11 rounded-xl bg-royal/10 text-royal flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-xl text-navy">9 Kab/Kota</div>
+                        <div class="text-xs text-slate-500">Basis Data RAD PTPM NTT</div>
+                    </div>
+                </div>
+                <div class="bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl p-4 shadow-sm flex items-center gap-4 text-left">
+                    <div class="w-11 h-11 rounded-xl bg-tosca/10 text-tosca flex items-center justify-center shrink-0">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-xl text-navy">4 Aplikasi DSS</div>
+                        <div class="text-xs text-slate-500">Pemantauan hingga One Health</div>
+                    </div>
+                </div>
+                <div class="bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-2xl p-4 shadow-sm flex items-center gap-4 text-left">
+                    <div class="w-11 h-11 rounded-xl bg-amberGold/10 text-amberGold flex items-center justify-center shrink-0">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-xl text-navy">2026–2030</div>
+                        <div class="text-xs text-slate-500">Masterplan AI Interaktif</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         KOLEKSI 5 TAUTAN NOTEBOOKLM
+    =========================================== -->
+    <section id="koleksi" class="py-20 bg-canvasBg border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Judul Bagian -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-tosca/10 text-tosca text-xs font-bold uppercase tracking-wider mb-2">
+                        Ekosistem Digital RAD PTPM NTT
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy">
+                        Portal Utama &amp; 4 Artefak Pendukung Keputusan
+                    </h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-md">
+                    Akses ruang kerja utama atau buka langsung masing-masing aplikasi interaktif di tab baru, lengkap dengan tombol <strong>Salin Tautan</strong>.
+                </p>
+            </div>
+
+            <!-- Bar Pencarian & Filter -->
+            <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm mb-10">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <!-- Filter Kategori -->
+                    <div id="filter-group" class="flex flex-wrap gap-2">
+                        <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-navy text-white shadow-sm transition-all">
+                            Semua (5)
+                        </button>
+                        <button type="button" data-filter="unggulan" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                            Portal Utama (1)
+                        </button>
+                        <button type="button" data-filter="referensi" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                            4 Artefak DSS (4)
+                        </button>
+                    </div>
+
+                    <!-- Live Search & Tombol Edit -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+                        <div class="relative flex-1 lg:w-72">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                            <input id="search-input"
+                                   type="text"
+                                   placeholder="Cari: Dasbor, Hexahelix, One Health..."
+                                   class="w-full pl-11 pr-10 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all">
+                            <button id="clear-search" type="button" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy" aria-label="Hapus pencarian">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <button id="open-editor-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-slate-200 bg-slate-50 text-navy hover:bg-royal hover:text-white hover:border-royal text-xs sm:text-sm font-semibold transition-all whitespace-nowrap">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                            Sesuaikan Judul
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100 px-1">
+                    <span id="result-count">Menampilkan 5 dari 5 modul</span>
+                    <span class="hidden sm:inline">Cakupan: Kab. Kupang, Kota Kupang, Belu, Sikka, Lembata, TTS, Sumba Timur, Sumba Barat &amp; SBD</span>
+                </div>
+            </div>
+
+            <!-- Grid Kartu 5 Tautan -->
+            <div id="notebooks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+            <!-- State Kosong Pencarian -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="search-x" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-display font-bold text-navy text-lg mb-1">Notebook Tidak Ditemukan</h3>
+                <p class="text-sm text-slate-500 mb-5">Coba kata kunci lain atau tampilkan semua koleksi.</p>
+                <button id="reset-search-btn" type="button" class="px-5 py-2.5 rounded-full bg-navy text-white text-sm font-semibold hover:bg-royal transition-colors">
+                    Tampilkan Semua
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CARA MENGGUNAKAN NOTEBOOKLM
+    =========================================== -->
+    <section id="panduan" class="py-20 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-modernPurple/10 text-modernPurple text-xs font-bold uppercase tracking-wider mb-3">
+                    Panduan Singkat
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy mb-3">
+                    Cara Menggunakan NotebookLM
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600">
+                    Tiga langkah mudah untuk menggali informasi, ringkasan strategis, dan jawaban akurat dari setiap tautan di atas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-royal/10 text-royal flex items-center justify-center mb-5 font-display font-extrabold text-lg">
+                        1
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy mb-2">Pilih &amp; Buka Tautan</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Klik tombol <strong>Buka Notebook</strong> pada salah satu kartu. Halaman NotebookLM akan terbuka secara otomatis di tab browser baru.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-tosca/10 text-tosca flex items-center justify-center mb-5 font-display font-extrabold text-lg">
+                        2
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy mb-2">Baca Ringkasan &amp; Audio</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Telusuri daftar sumber dokumen di panel kiri, baca catatan ringkasan utama, atau dengarkan <em>Audio Overview</em> untuk pemahaman cepat.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-modernPurple/10 text-modernPurple flex items-center justify-center mb-5 font-display font-extrabold text-lg">
+                        3
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy mb-2">Tanya AI Berbasis Sumber</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Ketik pertanyaan Anda pada kolom obrolan NotebookLM. AI akan menjawab lengkap dengan sitasi langsung ke bagian dokumen terkait.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="bg-navy text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div>
+                &copy; <span id="year"></span> <span class="text-white font-semibold">Ir. R. Agung Eko Pitono, MT</span>. Pusat Pengetahuan Digital.
+            </div>
+            <div class="flex items-center gap-2 text-slate-400">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                <span>Ditenagai Koleksi Google NotebookLM</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODAL EDITOR JUDUL & DESKRIPSI (Tanpa alert/confirm)
+    =========================================== -->
+    <div id="editor-modal" class="hidden fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-navy">Sesuaikan Judul &amp; Deskripsi Kartu</h3>
+                    <p class="text-xs text-slate-500">Perubahan tersimpan otomatis di browser Anda (localStorage).</p>
+                </div>
+                <button id="close-editor-btn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200 hover:text-navy transition-colors" aria-label="Tutup Editor">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="editor-fields" class="p-6 overflow-y-auto space-y-5 flex-1">
+                <!-- Field editor dirender lewat JavaScript -->
+            </div>
+
+            <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+                <button id="reset-default-btn" type="button" class="px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:text-red-600 hover:bg-red-50 transition-colors">
+                    Kembalikan ke Default
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <button id="cancel-editor-btn" type="button" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300 transition-colors">
+                        Batal
+                    </button>
+                    <button id="save-editor-btn" type="button" class="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-navy to-royal text-white shadow-md hover:shadow-lg transition-all">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TOAST NOTIFICATION
+    =========================================== -->
+    <div id="toast" class="toast-enter fixed bottom-6 right-6 z-50 bg-navy text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 max-w-sm">
+        <div class="w-8 h-8 rounded-xl bg-tosca/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        </div>
+        <div id="toast-message" class="text-xs sm:text-sm font-medium">Tautan berhasil disalin!</div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT UTAMA
+    =========================================== -->
+    <script>
+        function safeIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        // ============================================================
+        // DATA DEFAULT 5 TAUTAN NOTEBOOKLM (MASTERPLAN RAD PTPM NTT)
+        // Anda dapat langsung mengedit judul & deskripsi di bawah ini,
+        // atau mengubahnya langsung lewat tombol "Sesuaikan Judul" di web.
+        // ============================================================
+        const DEFAULT_NOTEBOOKS = [
+            {
+                id: "01",
+                title: "Portal Utama Hub Navigasi RAD PTPM 2026–2030 NTT (Masterplan Ruang Kerja Digital)",
+                badge: "PORTAL UTAMA",
+                group: "unggulan",
+                categoryLabel: "Workspace Preview • 9 Kab/Kota NTT",
+                fileName: "Workspace Masterplan RAD PTPM 2026–2030",
+                description: "Merupakan portal utama yang mengintegrasikan seluruh basis data 9 dokumen RAD PTPM kabupaten/kota (Kabupaten Kupang, Kota Kupang, Belu, Sikka, Lembata, Timor Tengah Selatan, Sumba Timur, Sumba Barat, dan Sumba Barat Daya), ringkasan kustom kebijakan eksekutif, serta pintu masuk utama menuju 4 aplikasi interaktif pendukung keputusan (Decision Support System).",
+                url: "https://notebook.google.com/notebook/f64ea3e0-f73d-4942-8dec-dfb88c761644/preview",
+                actionText: "Buka Portal Utama",
+                icon: "layout-grid",
+                accent: "from-royal via-tosca to-emerald-500",
+                featured: true
+            },
+            {
+                id: "02",
+                title: "Dasbor Eksekutif Pemantauan & Evaluasi RAD PTPM/P2PM NTT 2026–2030",
+                badge: "ARTEFAK 1",
+                group: "referensi",
+                categoryLabel: "Dasbor Eksekutif Pemantauan",
+                fileName: "1._Dasbor_Eksekutif_Pemantauan.html",
+                description: "Aplikasi dasbor pemantauan kinerja tingkat tinggi untuk jajaran eksekutif (Bupati/Walikota, Kepala Bappeda, dan Kepala Dinas Kesehatan). Berfungsi memantau capaian target indikator 5 Pilar Penyakit Menular Prioritas, tren kaskade layanan (HIV Fast Track 95-95-95, kaskade TBC-Stunting, status eliminasi Malaria, dan Zero Human Death Rabies), serta perbandingan kinerja capaian antarkabupaten/kota secara real-time.",
+                url: "https://notebooklm.link.google/t6OhrqSfUdTS",
+                actionText: "Buka Dasbor Eksekutif",
+                icon: "bar-chart-3",
+                accent: "from-tosca to-sky-600",
+                featured: false
+            },
+            {
+                id: "03",
+                title: "Kalkulator & Simulator Konvergensi Pembiayaan RAD PTPM / P2PM NTT 2026–2030",
+                badge: "ARTEFAK 2",
+                group: "referensi",
+                categoryLabel: "Simulator Konvergensi Pembiayaan",
+                fileName: "2._Kalkulator___Simulator_Konvergensi.html",
+                description: "Instrumen simulasi anggaran interaktif untuk memetakan dan mengoptimalkan konvergensi pembiayaan multi-saluran. Modul ini memungkinkan tim perencana menghitung porsi ideal dan gap pendanaan yang bersumber dari APBD Murni, DAK Non-Fisik BOK, Kapitasi JKN Fasyankes, Mandatori 10%–20% Dana Desa (APBDes), serta CSR / Mitra Donor untuk menjamin keberlanjutan operasional program.",
+                url: "https://notebooklm.link.google/xMegVOh4ACUp",
+                actionText: "Buka Simulator Anggaran",
+                icon: "calculator",
+                accent: "from-amberGold to-orange-600",
+                featured: false
+            },
+            {
+                id: "04",
+                title: "Navigator Operasional & Tata Kelola Hexahelix — RAD P2PM NTT 2026–2030",
+                badge: "ARTEFAK 3",
+                group: "referensi",
+                categoryLabel: "Peta Jalan & Tata Kelola Hexahelix",
+                fileName: "3._Peta_Jalan_Interaktif___Navigator.html",
+                description: "Peta jalan operasional interaktif 3 Fase Trajektori (2026–2030) yang menguraikan pembagian peran dan pembagian kerja (action plan) 6 elemen Hexahelix (Pemda, Fasyankes/Akademisi, Swasta, Komunitas Sipil, Media, dan Tokoh Adat/Agama). Modul ini juga memuat panduan pengintegrasian kearifan lokal dan hukum adat (seperti Perdes Adat Tara Bandu, Tara Pamali, Nono) ke dalam struktur kelembagaan daerah.",
+                url: "https://notebooklm.link.google/ksvNJvEUcFdx",
+                actionText: "Buka Navigator Hexahelix",
+                icon: "network",
+                accent: "from-modernPurple to-royal",
+                featured: false
+            },
+            {
+                id: "05",
+                title: "Sistem Peringatan Dini & Tracker Risiko Epidemiologi One Health NTT (2026–2030)",
+                badge: "ARTEFAK 4",
+                group: "referensi",
+                categoryLabel: "Early Warning & One Health",
+                fileName: "4._Sistem_Peringatan_Dini___Tracker_Risiko_Epidemiologi_(O.html",
+                description: "Modul deteksi dini dan analisis pemetaan risiko mikro-spasial berbasis pendekatan One Health (kesehatan manusia, hewan, dan lingkungan). Berfungsi mendeteksi potensi KLB, pemetaan koridor risiko zoonosis rabies, analisis ekologis sabuk malaria pesisir, serta titik klaster sindemi TBC-Stunting untuk memicu penanganan cepat (Early Warning & Response System).",
+                url: "https://notebooklm.link.google/09mt96dLPkGy",
+                actionText: "Buka Sistem Peringatan Dini",
+                icon: "activity",
+                accent: "from-rose-600 to-navy",
+                featured: false
+            }
+        ];
+
+        const STORAGE_KEY = 'agung_rad_ptpm_ntt_portal_v2';
+
+        function loadNotebooks() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length === DEFAULT_NOTEBOOKS.length) {
+                        return parsed;
+                    }
+                }
+            } catch (err) {
+                console.warn('Gagal membaca localStorage:', err);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_NOTEBOOKS));
+        }
+
+        function saveNotebooks(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (err) {
+                console.warn('Gagal menyimpan ke localStorage:', err);
+            }
+        }
+
+        // Helper salin teks ke clipboard (kompatibel di iframe)
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Tautan NotebookLM berhasil disalin!');
+            } catch (err) {
+                showToast('Gagal menyalin tautan. Silakan salin manual.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        function formatShortUrl(url) {
+            try {
+                const parsed = new URL(url);
+                const shortPath = parsed.pathname.length > 26
+                    ? parsed.pathname.slice(0, 24) + '…'
+                    : parsed.pathname;
+                return parsed.hostname + shortPath;
+            } catch {
+                return url;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            let notebooks = loadNotebooks();
+            let activeFilter = 'all';
+            let searchQuery = '';
+
+            const grid = document.getElementById('notebooks-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultCount = document.getElementById('result-count');
+            const searchInput = document.getElementById('search-input');
+            const clearSearchBtn = document.getElementById('clear-search');
+            const resetSearchBtn = document.getElementById('reset-search-btn');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            const editorModal = document.getElementById('editor-modal');
+            const editorFields = document.getElementById('editor-fields');
+
+            // Smooth scroll navigasi
+            document.querySelectorAll('a.nav-link[href^="#"]').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        const y = targetEl.getBoundingClientRect().top + window.pageYOffset - 80;
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Efek 3D Tilt Ringan
+            function attachTiltEffect() {
+                document.querySelectorAll('.tilt-card').forEach(card => {
+                    card.onmousemove = (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -3.5;
+                        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 3.5;
+                        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+                    };
+                    card.onmouseleave = () => {
+                        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                    };
+                });
+            }
+
+            // Render Kartu NotebookLM
+            function renderNotebooks() {
+                const q = searchQuery.trim().toLowerCase();
+                const filtered = notebooks.filter(item => {
+                    const matchGroup = activeFilter === 'all' || item.group === activeFilter;
+                    const matchText = !q ||
+                        item.title.toLowerCase().includes(q) ||
+                        item.description.toLowerCase().includes(q) ||
+                        item.categoryLabel.toLowerCase().includes(q) ||
+                        (item.fileName && item.fileName.toLowerCase().includes(q)) ||
+                        item.url.toLowerCase().includes(q);
+                    return matchGroup && matchText;
+                });
+
+                resultCount.textContent = `Menampilkan ${filtered.length} dari ${notebooks.length} modul`;
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                    safeIcons();
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                grid.innerHTML = filtered.map((item) => {
+                    const isFeatured = item.featured && activeFilter === 'all' && !q;
+                    const spanClass = isFeatured ? 'md:col-span-2 lg:col-span-2' : '';
+                    const badgeStyle = item.badge === 'PORTAL UTAMA'
+                        ? 'bg-amberGold text-white shadow-sm'
+                        : 'bg-royal/10 text-royal';
+                    const fileInfoHtml = item.fileName
+                        ? `<div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-royal/5 border border-royal/10 text-[11px] text-royal font-mono truncate mb-2">
+                               <i data-lucide="file-code-2" class="w-3.5 h-3.5 shrink-0"></i>
+                               <span class="truncate" title="${item.fileName}">${item.fileName}</span>
+                           </div>`
+                        : '';
+
+                    return `
+                    <article class="tilt-card ${spanClass} group bg-white rounded-3xl border ${item.featured ? 'border-royal/25 ring-1 ring-royal/10' : 'border-slate-200/90'} overflow-hidden flex flex-col justify-between">
+                        <!-- Strip Gradien Atas -->
+                        <div>
+                            <div class="h-2 w-full bg-gradient-to-r ${item.accent}"></div>
+                            <div class="p-6 sm:p-7">
+                                <!-- Baris Nomor, Ikon & Badge -->
+                                <div class="flex items-center justify-between gap-3 mb-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${item.accent} text-white flex items-center justify-center shadow-md shrink-0">
+                                            <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <span class="text-[11px] font-bold tracking-widest uppercase text-slate-400 block">Modul #${item.id}</span>
+                                            <span class="text-xs font-semibold text-tosca">${item.categoryLabel}</span>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shrink-0 ${badgeStyle}">
+                                        ${item.badge}
+                                    </span>
+                                </div>
+
+                                <!-- Judul & Deskripsi -->
+                                <h3 class="font-display font-bold ${isFeatured ? 'text-xl sm:text-2xl' : 'text-lg'} text-navy leading-snug mb-3 group-hover:text-royal transition-colors">
+                                    ${item.title}
+                                </h3>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                                    ${item.description}
+                                </p>
+
+                                <!-- Info File Artefak & Pratinjau URL Ringkas -->
+                                ${fileInfoHtml}
+                                <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-500 font-mono truncate">
+                                    <i data-lucide="link-2" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                                    <span class="truncate">${formatShortUrl(item.url)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi -->
+                        <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/50">
+                            <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+                               class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-navy text-white hover:bg-royal text-xs sm:text-sm font-semibold shadow-sm hover:shadow-md transition-all">
+                                ${item.actionText || 'Buka Notebook'}
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                            <button type="button" data-copy-url="${item.url}"
+                                    class="copy-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-tosca hover:text-tosca text-xs sm:text-sm font-semibold transition-all">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                Salin Tautan
+                            </button>
+                        </div>
+                    </article>`;
+                }).join('');
+
+                // Event tombol salin tautan
+                document.querySelectorAll('.copy-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        copyToClipboard(btn.getAttribute('data-copy-url'));
+                    });
+                });
+
+                safeIcons();
+                attachTiltEffect();
+            }
+
+            // Filter Tombol
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-navy', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-slate-100', 'text-slate-700');
+                    });
+                    btn.classList.add('bg-navy', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    activeFilter = btn.dataset.filter;
+                    renderNotebooks();
+                });
+            });
+
+            // Live Search
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !searchQuery);
+                renderNotebooks();
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                renderNotebooks();
+            });
+
+            resetSearchBtn.addEventListener('click', () => {
+                activeFilter = 'all';
+                searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                filterButtons[0].click();
+            });
+
+            // ============================================================
+            // MODAL EDITOR JUDUL & DESKRIPSI
+            // ============================================================
+            function openEditor() {
+                mobileMenu.classList.add('hidden');
+                editorFields.innerHTML = notebooks.map((item, idx) => `
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between text-xs font-bold text-royal">
+                            <span>KARTU #${item.id}</span>
+                            <span class="font-mono font-normal text-slate-400 truncate max-w-[240px]">${formatShortUrl(item.url)}</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Judul Kartu</label>
+                                <input type="text" data-idx="${idx}" data-field="title" value="${item.title.replace(/"/g, '&quot;')}"
+                                       class="editor-input w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Label Kategori</label>
+                                <input type="text" data-idx="${idx}" data-field="categoryLabel" value="${item.categoryLabel.replace(/"/g, '&quot;')}"
+                                       class="editor-input w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Deskripsi Singkat</label>
+                            <textarea rows="2" data-idx="${idx}" data-field="description"
+                                      class="editor-input w-full px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca resize-none">${item.description}</textarea>
+                        </div>
+                    </div>
+                `).join('');
+                editorModal.classList.remove('hidden');
+                safeIcons();
+            }
+
+            function closeEditor() {
+                editorModal.classList.add('hidden');
+            }
+
+            document.getElementById('open-editor-btn').addEventListener('click', openEditor);
+            document.getElementById('open-editor-header').addEventListener('click', openEditor);
+            document.getElementById('open-editor-mobile').addEventListener('click', openEditor);
+            document.getElementById('close-editor-btn').addEventListener('click', closeEditor);
+            document.getElementById('cancel-editor-btn').addEventListener('click', closeEditor);
+
+            document.getElementById('save-editor-btn').addEventListener('click', () => {
+                document.querySelectorAll('.editor-input').forEach(el => {
+                    const idx = parseInt(el.dataset.idx, 10);
+                    const field = el.dataset.field;
+                    if (!isNaN(idx) && notebooks[idx]) {
+                        notebooks[idx][field] = el.value.trim() || DEFAULT_NOTEBOOKS[idx][field];
+                    }
+                });
+                saveNotebooks(notebooks);
+                renderNotebooks();
+                closeEditor();
+                showToast('Judul & deskripsi berhasil diperbarui!');
+            });
+
+            document.getElementById('reset-default-btn').addEventListener('click', () => {
+                notebooks = JSON.parse(JSON.stringify(DEFAULT_NOTEBOOKS));
+                saveNotebooks(notebooks);
+                renderNotebooks();
+                closeEditor();
+                showToast('Teks dikembalikan ke pengaturan awal.');
+            });
+
+            // Tutup modal saat klik area luar
+            editorModal.addEventListener('click', (e) => {
+                if (e.target === editorModal) closeEditor();
+            });
+
+            // ============================================================
+            // ANIMASI PARTIKEL GEOMETRIS HALUS DI HERO
+            // ============================================================
+            const canvas = document.getElementById('hero-particles');
+            if (canvas && canvas.getContext) {
+                const ctx = canvas.getContext('2d');
+                let particles = [];
+
+                function resizeCanvas() {
+                    canvas.width = canvas.offsetWidth;
+                    canvas.height = canvas.offsetHeight;
+                }
+
+                function initParticles() {
+                    resizeCanvas();
+                    particles = Array.from({ length: 28 }, () => ({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 2.4 + 1,
+                        dx: (Math.random() - 0.5) * 0.4,
+                        dy: (Math.random() - 0.5) * 0.4,
+                        color: ['#1E3A8A', '#0D9488', '#7C3AED', '#D97706'][Math.floor(Math.random() * 4)]
+                    }));
+                }
+
+                function animateParticles() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (let i = 0; i < particles.length; i++) {
+                        const p = particles[i];
+                        p.x += p.dx;
+                        p.y += p.dy;
+                        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.globalAlpha = 0.4;
+                        ctx.fill();
+
+                        for (let j = i + 1; j < particles.length; j++) {
+                            const p2 = particles[j];
+                            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                            if (dist < 115) {
+                                ctx.beginPath();
+                                ctx.moveTo(p.x, p.y);
+                                ctx.lineTo(p2.x, p2.y);
+                                ctx.strokeStyle = '#94A3B8';
+                                ctx.globalAlpha = 0.14 * (1 - dist / 115);
+                                ctx.lineWidth = 1;
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                    requestAnimationFrame(animateParticles);
+                }
+
+                window.addEventListener('resize', resizeCanvas);
+                initParticles();
+                animateParticles();
+            }
+
+            // Inisialisasi awal
+            safeIcons();
+            renderNotebooks();
+        });
+    </script>
+</body>
+</html>
