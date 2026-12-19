@@ -33,7 +33,12 @@
         }
     </script>
     <style>
-        /* Animasi Latar Belakang Gradient Mesh yang Bergerak Halus */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        /* Animasi Latar Belakang Gradient Mesh */
         .hero-mesh {
             background-color: #F8FAFC;
             background-image:
@@ -50,7 +55,7 @@
             100% { background-position: 20% 100%; }
         }
 
-        /* Animasi Kursor Efek Mengetik */
+        /* Kursor Efek Mengetik */
         .typing-cursor::after {
             content: '|';
             animation: blink 0.8s infinite;
@@ -60,17 +65,6 @@
         @keyframes blink {
             0%, 100% { opacity: 1; }
             50% { opacity: 0; }
-        }
-
-        /* Animasi Muncul Saat Scroll (Scroll Reveal) */
-        .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
         }
 
         /* Kartu Efek 3D Tilt & Elevasi */
@@ -83,22 +77,7 @@
             box-shadow: 0 22px 45px -12px rgba(15, 23, 42, 0.15);
         }
         .tilt-card-inner {
-            transform: translateZ(18px);
-        }
-
-        /* Custom Scrollbar Halus */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F1F5F9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94A3B8;
+            transform: translateZ(16px);
         }
 
         /* Animasi Floating Blob Halus */
@@ -109,16 +88,22 @@
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-14px) rotate(3deg); }
         }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
     </style>
 </head>
 <body class="bg-canvasBg text-slate-800 antialiased overflow-x-hidden selection:bg-tosca/20 selection:text-navy">
 
     <!-- ==========================================
-         NAVIGASI UTAMA (Sticky Glassmorphism)
+         NAVIGASI UTAMA
     =========================================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/75 backdrop-blur-lg border-b border-slate-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
-            <a href="#beranda" class="flex items-center gap-3 group">
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-lg border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+            <a href="#beranda" class="nav-link flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy via-royal to-modernPurple flex items-center justify-center text-white font-display font-extrabold text-lg shadow-md group-hover:scale-105 transition-transform">
                     AP
                 </div>
@@ -130,42 +115,40 @@
 
             <!-- Menu Desktop -->
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-                <a href="#beranda" class="hover:text-royal transition-colors">Beranda</a>
-                <a href="#portofolio" class="hover:text-royal transition-colors">Portofolio</a>
-                <a href="#keahlian" class="hover:text-royal transition-colors">Fokus Karya</a>
-                <a href="#kontak" class="px-4 py-2 rounded-full bg-navy text-white hover:bg-royal transition-all shadow-sm">Hubungi Saya</a>
+                <a href="#beranda" class="nav-link hover:text-royal transition-colors">Beranda</a>
+                <a href="#portofolio" class="nav-link hover:text-royal transition-colors">Portofolio</a>
+                <a href="#keahlian" class="nav-link hover:text-royal transition-colors">Fokus Karya</a>
+                <a href="#kontak" class="nav-link px-4 py-2 rounded-full bg-navy text-white hover:bg-royal transition-all shadow-sm">Hubungi Saya</a>
             </nav>
 
             <!-- Tombol Menu Mobile -->
-            <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl text-navy hover:bg-slate-100 transition-colors">
+            <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl text-navy hover:bg-slate-100 transition-colors">
                 <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </div>
 
         <!-- Dropdown Menu Mobile -->
         <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pb-4 pt-2 space-y-2 shadow-lg">
-            <a href="#beranda" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Beranda</a>
-            <a href="#portofolio" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Portofolio</a>
-            <a href="#keahlian" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Fokus Karya</a>
-            <a href="#kontak" class="block px-4 py-2.5 rounded-xl bg-navy text-white font-medium text-center mt-2">Hubungi Saya</a>
+            <a href="#beranda" class="nav-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Beranda</a>
+            <a href="#portofolio" class="nav-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Portofolio</a>
+            <a href="#keahlian" class="nav-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Fokus Karya</a>
+            <a href="#kontak" class="nav-link block px-4 py-2.5 rounded-xl bg-navy text-white font-medium text-center mt-2">Hubungi Saya</a>
         </div>
     </header>
 
     <!-- ==========================================
-         HERO SECTION (Latar Bergerak & Typing Effect)
+         HERO SECTION
     =========================================== -->
     <section id="beranda" class="relative hero-mesh pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
-        <!-- Partikel Canvas Halus -->
         <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
 
-        <!-- Ornamen Blur Dekoratif -->
         <div class="absolute top-20 right-10 w-72 h-72 bg-modernPurple/10 rounded-full blur-3xl pointer-events-none float-slow"></div>
         <div class="absolute bottom-10 left-10 w-80 h-80 bg-tosca/10 rounded-full blur-3xl pointer-events-none float-slow" style="animation-delay: -3s;"></div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <!-- Kolom Teks Utama -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal active">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-slate-200 shadow-sm text-xs sm:text-sm font-medium text-slate-700">
                         <span class="w-2.5 h-2.5 rounded-full bg-tosca animate-pulse"></span>
                         Tersedia untuk Konsultasi &amp; Kolaborasi Digital
@@ -178,7 +161,7 @@
                     <!-- Efek Teks Mengetik Otomatis -->
                     <div class="h-10 flex items-center justify-center lg:justify-start">
                         <span class="text-lg sm:text-2xl font-display font-bold text-slate-700">
-                            <span id="typing-text" class="typing-cursor"></span>
+                            <span id="typing-text" class="typing-cursor">Konsultan Kebijakan Publik</span>
                         </span>
                     </div>
 
@@ -187,11 +170,11 @@
                     </p>
 
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#portofolio" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-navy to-royal text-white font-semibold text-sm sm:text-base shadow-lg shadow-royal/25 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                        <a href="#portofolio" class="nav-link inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-navy to-royal text-white font-semibold text-sm sm:text-base shadow-lg shadow-royal/25 hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer">
                             <i data-lucide="layout-grid" class="w-4 h-4"></i>
                             Jelajahi Portofolio
                         </a>
-                        <a href="#kontak" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-navy border border-slate-300 font-semibold text-sm sm:text-base hover:border-tosca hover:text-tosca shadow-sm hover:-translate-y-0.5 transition-all">
+                        <a href="#kontak" class="nav-link inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-navy border border-slate-300 font-semibold text-sm sm:text-base hover:border-tosca hover:text-tosca shadow-sm hover:-translate-y-0.5 transition-all cursor-pointer">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
                             Diskusi Proyek
                         </a>
@@ -200,7 +183,7 @@
                     <!-- Statistik Ringkas -->
                     <div class="grid grid-cols-3 gap-4 pt-6 max-w-md mx-auto lg:mx-0 border-t border-slate-200/80">
                         <div>
-                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy">24+</div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy">25+</div>
                             <div class="text-xs sm:text-sm text-slate-500">Karya Digital</div>
                         </div>
                         <div>
@@ -214,11 +197,10 @@
                     </div>
                 </div>
 
-                <!-- Kolom Foto Profil dengan Efek Paralaks 3D -->
-                <div class="lg:col-span-5 flex justify-center reveal active">
+                <!-- Kolom Foto Profil -->
+                <div class="lg:col-span-5 flex justify-center">
                     <div class="relative tilt-card w-72 sm:w-80 md:w-96 p-3 rounded-[2rem] bg-white/90 backdrop-blur-md border border-slate-200 shadow-2xl">
                         <div class="relative overflow-hidden rounded-[1.5rem] aspect-[4/5] bg-slate-100">
-                            <!-- Menggunakan file foto Anda (image_6b5741.jpg) di folder yang sama -->
                             <img src="image_6b5741.jpg"
                                  alt="Ir. R. Agung Eko Pitono, MT"
                                  class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
@@ -228,7 +210,6 @@
                                 <p class="font-display font-bold text-base mt-0.5">Transformasi Digital Sektor Publik</p>
                             </div>
                         </div>
-                        <!-- Floating Badge -->
                         <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl border border-slate-100 px-4 py-3 flex items-center gap-3 tilt-card-inner">
                             <div class="w-10 h-10 rounded-xl bg-tosca/15 text-tosca flex items-center justify-center">
                                 <i data-lucide="award" class="w-5 h-5"></i>
@@ -249,7 +230,7 @@
     =========================================== -->
     <section id="keahlian" class="py-14 bg-white border-y border-slate-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-royal/40 hover:bg-white hover:shadow-md transition-all">
                     <div class="w-11 h-11 rounded-xl bg-royal/10 text-royal flex items-center justify-center mb-4">
                         <i data-lucide="globe" class="w-5 h-5"></i>
@@ -276,19 +257,18 @@
                         <i data-lucide="file-text" class="w-5 h-5"></i>
                     </div>
                     <h3 class="font-display font-bold text-navy text-base mb-1">Analisis &amp; Riset</h3>
-                    <p class="text-sm text-slate-600">Kajian komparatif regulasi daerah dan naskah kebijakan berbasis bukti (PDF).</p>
+                    <p class="text-sm text-slate-600">Kajian komparatif regulasi daerah, panduan AI, dan naskah kebijakan berbasis bukti (PDF).</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ==========================================
-         BAGIAN PORTOFOLIO INTERAKTIF (Filter & Live Search)
+         BAGIAN PORTOFOLIO INTERAKTIF
     =========================================== -->
     <section id="portofolio" class="py-20 bg-canvasBg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Header Bagian -->
-            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+            <div class="text-center max-w-3xl mx-auto mb-12">
                 <span class="inline-block px-3.5 py-1 rounded-full bg-tosca/10 text-tosca text-xs font-bold uppercase tracking-wider mb-3">
                     Karya Pilihan
                 </span>
@@ -300,57 +280,55 @@
                 </p>
             </div>
 
-            <!-- Kontrol Filter & Kolom Pencarian -->
-            <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm mb-10 space-y-4 reveal">
+            <!-- Kontrol Filter & Pencarian -->
+            <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm mb-10 space-y-4">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <!-- Tombol Filter Kategori -->
                     <div id="filter-buttons" class="flex flex-wrap gap-2">
-                        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-navy text-white shadow-sm">
+                        <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-navy text-white shadow-sm">
                             Semua
                         </button>
-                        <button data-filter="web" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <button type="button" data-filter="web" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
                             Aplikasi Web &amp; Dasbor
                         </button>
-                        <button data-filter="presentasi" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <button type="button" data-filter="presentasi" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
                             Presentasi Digital
                         </button>
-                        <button data-filter="video" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <button type="button" data-filter="video" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
                             Produksi Video
                         </button>
-                        <button data-filter="riset" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <button type="button" data-filter="riset" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
                             Analisis &amp; Riset
                         </button>
                     </div>
 
-                    <!-- Kolom Pencarian (Live Search) -->
                     <div class="relative w-full lg:w-80">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
                         <input id="search-input"
                                type="text"
-                               placeholder="Cari (misal: RPJMD, NTT, RUMIJA)..."
+                               placeholder="Cari (misal: RPJMD, NTT, Vibe)..."
                                class="w-full pl-11 pr-10 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all">
-                        <button id="clear-search" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy" aria-label="Hapus pencarian">
+                        <button id="clear-search" type="button" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy" aria-label="Hapus pencarian">
                             <i data-lucide="x" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
                 <div class="flex items-center justify-between text-xs text-slate-500 px-1 pt-1 border-t border-slate-100">
-                    <span id="project-count">Menampilkan 22 proyek</span>
+                    <span id="project-count">Menampilkan 25 proyek</span>
                     <span>Arahkan kursor pada kartu untuk efek 3D</span>
                 </div>
             </div>
 
-            <!-- Grid Kartu Proyek (Dirender otomatis oleh JavaScript) -->
+            <!-- Grid Kartu Proyek -->
             <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
-            <!-- State Kosong jika Pencarian Tidak Ditemukan -->
+            <!-- State Kosong -->
             <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
                 <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
                     <i data-lucide="search-x" class="w-8 h-8"></i>
                 </div>
                 <h3 class="font-display font-bold text-navy text-lg mb-1">Proyek Tidak Ditemukan</h3>
                 <p class="text-sm text-slate-500 mb-5">Coba gunakan kata kunci lain atau pilih kategori &ldquo;Semua&rdquo;.</p>
-                <button id="reset-filter-btn" class="px-5 py-2.5 rounded-full bg-navy text-white text-sm font-semibold hover:bg-royal transition-colors">
+                <button id="reset-filter-btn" type="button" class="px-5 py-2.5 rounded-full bg-navy text-white text-sm font-semibold hover:bg-royal transition-colors">
                     Tampilkan Semua Proyek
                 </button>
             </div>
@@ -358,13 +336,12 @@
     </section>
 
     <!-- ==========================================
-         BAGIAN KONTAK & CALL TO ACTION (CTA)
+         BAGIAN KONTAK & CALL TO ACTION
     =========================================== -->
     <section id="kontak" class="py-20 bg-white border-t border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <!-- Info Kontak & Tombol Cepat -->
-                <div class="lg:col-span-5 space-y-6 reveal">
+                <div class="lg:col-span-5 space-y-6">
                     <span class="inline-block px-3.5 py-1 rounded-full bg-modernPurple/10 text-modernPurple text-xs font-bold uppercase tracking-wider">
                         Mari Berkolaborasi
                     </span>
@@ -375,9 +352,8 @@
                         Jangan ragu untuk menghubungi saya terkait pengembangan aplikasi web, dasbor data pemerintahan, analisis kebijakan publik, maupun presentasi strategis.
                     </p>
 
-                    <!-- Tombol Aksi Utama (Ganti nomor WA, Email, dan LinkedIn di bawah ini) -->
                     <div class="space-y-3 pt-2">
-                        <!-- EDIT DI SINI: Ganti 6281234567890 dengan nomor WhatsApp Anda (awalan 62) -->
+                        <!-- EDIT DI SINI: Ganti 6281234567890 dengan nomor WhatsApp Anda -->
                         <a href="https://wa.me/6281234567890?text=Halo%20Pak%20Agung,%20saya%20tertarik%20untuk%20berdiskusi%20tentang%20portofolio%20dan%20kolaborasi."
                            target="_blank" rel="noopener noreferrer"
                            class="flex items-center justify-between p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 hover:bg-emerald-600 hover:text-white transition-all group">
@@ -425,7 +401,6 @@
                         </a>
                     </div>
 
-                    <!-- Tautan Media Sosial Lainnya -->
                     <div class="pt-4">
                         <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Ikuti Media Sosial</div>
                         <div class="flex flex-wrap gap-3">
@@ -446,10 +421,10 @@
                 </div>
 
                 <!-- Formulir Pesan Sederhana -->
-                <div class="lg:col-span-7 reveal">
+                <div class="lg:col-span-7">
                     <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
                         <h3 class="font-display font-bold text-xl text-navy mb-2">Kirim Pesan Singkat</h3>
-                        <p class="text-sm text-slate-500 mb-6">Isi formulir di bawah ini dan pesan Anda akan langsung disiapkan.</p>
+                        <p class="text-sm text-slate-500 mb-6">Isi formulir di bawah ini dan pesan Anda akan langsung dicatat.</p>
 
                         <form id="contact-form" class="space-y-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -476,7 +451,6 @@
                             </button>
                         </form>
 
-                        <!-- Notifikasi Sukses Modern (Tanpa alert()) -->
                         <div id="form-success" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-3">
                             <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
                             <div>
@@ -504,14 +478,16 @@
     </footer>
 
     <!-- ==========================================
-         DATA PROYEK & LOGIKA INTERAKTIF (JAVASCRIPT)
+         JAVASCRIPT UTAMA
     =========================================== -->
     <script>
-        // -------------------------------------------------------------
-        // 1. DATA PROYEK LENGKAP
-        // Panduan: Untuk menambah proyek baru di masa depan, cukup
-        // salin salah satu blok {...} di dalam array `projects` di bawah ini.
-        // -------------------------------------------------------------
+        function safeCreateIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        // 1. DATA 25 PROYEK LENGKAP
         const projects = [
             // === A. Aplikasi Web & Dasbor Interaktif ===
             {
@@ -750,7 +726,19 @@
                 accent: "from-red-600 to-amberGold"
             },
 
-            // === D. Analisis & Riset (Dokumen PDF Lokal) ===
+            // === D. Analisis & Riset ===
+            {
+                title: "Panduan Vibe Coding",
+                category: "riset",
+                categoryLabel: "Analisis & Riset",
+                badge: "BARU",
+                description: "Bagaimana jika Anda bisa membangun aplikasi toko online berbasis web atau platform SaaS yang kompleks dalam hitungan menit tanpa harus menghafal satu baris sintaks koding pun?",
+                link: "https://notebooklm.link.google/Lrhyfd0tkrtc",
+                actionText: "Buka Panduan",
+                image: "https://placehold.co/600x380/1E3A8A/FFFFFF?text=Panduan+Vibe+Coding",
+                fallback: "https://placehold.co/600x380/1E3A8A/FFFFFF?text=Panduan+Vibe+Coding",
+                accent: "from-royal to-modernPurple"
+            },
             {
                 title: "Analisis Komparatif Perda Pemanfaatan Rumija",
                 category: "riset",
@@ -777,301 +765,292 @@
             }
         ];
 
-        // -------------------------------------------------------------
-        // 2. RENDER KARTU PROYEK, FILTER KATEGORI & LIVE SEARCH
-        // -------------------------------------------------------------
-        const grid = document.getElementById('projects-grid');
-        const emptyState = document.getElementById('empty-state');
-        const projectCount = document.getElementById('project-count');
-        const searchInput = document.getElementById('search-input');
-        const clearSearchBtn = document.getElementById('clear-search');
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const resetFilterBtn = document.getElementById('reset-filter-btn');
+        // 2. INISIALISASI SAAT HALAMAN SIAP
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('year').textContent = new Date().getFullYear();
 
-        let activeFilter = 'all';
-        let searchQuery = '';
+            const grid = document.getElementById('projects-grid');
+            const emptyState = document.getElementById('empty-state');
+            const projectCount = document.getElementById('project-count');
+            const searchInput = document.getElementById('search-input');
+            const clearSearchBtn = document.getElementById('clear-search');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const resetFilterBtn = document.getElementById('reset-filter-btn');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
 
-        function getCategoryColor(cat) {
-            switch (cat) {
-                case 'web': return 'bg-royal/10 text-royal';
-                case 'presentasi': return 'bg-tosca/10 text-tosca';
-                case 'video': return 'bg-red-500/10 text-red-600';
-                case 'riset': return 'bg-amberGold/10 text-amberGold';
-                default: return 'bg-slate-100 text-slate-700';
-            }
-        }
+            let activeFilter = 'all';
+            let searchQuery = '';
 
-        function getActionIcon(cat) {
-            switch (cat) {
-                case 'video': return 'play-circle';
-                case 'riset': return 'file-down';
-                case 'presentasi': return 'presentation';
-                default: return 'external-link';
-            }
-        }
-
-        function renderProjects() {
-            const q = searchQuery.trim().toLowerCase();
-            const filtered = projects.filter(item => {
-                const matchCat = activeFilter === 'all' || item.category === activeFilter;
-                const matchSearch = !q ||
-                    item.title.toLowerCase().includes(q) ||
-                    item.description.toLowerCase().includes(q) ||
-                    item.categoryLabel.toLowerCase().includes(q);
-                return matchCat && matchSearch;
-            });
-
-            projectCount.textContent = `Menampilkan ${filtered.length} dari ${projects.length} proyek`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map((p, idx) => {
-                const fallbackUrl = p.fallback || `https://placehold.co/600x380/0F172A/FFFFFF?text=${encodeURIComponent(p.title.slice(0, 20))}`;
-                const badgeHtml = p.badge
-                    ? `<span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-md ${p.badge === 'BARU' ? 'bg-amberGold text-white' : p.badge === 'Unggulan' ? 'bg-modernPurple text-white' : 'bg-white/95 text-navy'}">${p.badge}</span>`
-                    : '';
-
-                return `
-                <article class="tilt-card reveal active group bg-white rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col justify-between" style="transition-delay: ${Math.min(idx * 40, 240)}ms">
-                    <div>
-                        <div class="relative h-52 overflow-hidden bg-slate-100">
-                            <img src="${p.image}"
-                                 alt="${p.title}"
-                                 loading="lazy"
-                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                 onerror="this.onerror=null; this.src='${fallbackUrl}';">
-                            <div class="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent opacity-60"></div>
-                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 backdrop-blur-sm text-navy shadow-sm">
-                                ${p.categoryLabel}
-                            </span>
-                            ${badgeHtml}
-                        </div>
-
-                        <div class="p-6 tilt-card-inner">
-                            <div class="inline-block w-10 h-1 rounded-full bg-gradient-to-r ${p.accent} mb-3"></div>
-                            <h3 class="font-display font-bold text-lg text-navy leading-snug mb-2 group-hover:text-royal transition-colors">
-                                ${p.title}
-                            </h3>
-                            <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
-                                ${p.description}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100">
-                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${getCategoryColor(p.category)}">
-                            ${p.category.toUpperCase()}
-                        </span>
-                        <a href="${p.link}" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1.5 text-sm font-bold text-royal hover:text-tosca transition-colors">
-                            ${p.actionText}
-                            <i data-lucide="${getActionIcon(p.category)}" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </article>`;
-            }).join('');
-
-            lucide.createIcons();
-            attachTiltEffect();
-        }
-
-        // Event Filter Tombol
-        filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterButtons.forEach(b => {
-                    b.classList.remove('active', 'bg-navy', 'text-white', 'shadow-sm');
-                    b.classList.add('bg-slate-100', 'text-slate-700');
+            // Smooth scroll eksplisit untuk semua tombol navigasi (#beranda, #portofolio, #keahlian, #kontak)
+            document.querySelectorAll('a.nav-link[href^="#"]').forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        const yOffset = -80;
+                        const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                        mobileMenu.classList.add('hidden');
+                    }
                 });
-                btn.classList.add('active', 'bg-navy', 'text-white', 'shadow-sm');
-                btn.classList.remove('bg-slate-100', 'text-slate-700');
-                activeFilter = btn.dataset.filter;
-                renderProjects();
             });
-        });
 
-        // Event Live Search
-        searchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value;
-            clearSearchBtn.classList.toggle('hidden', !searchQuery);
-            renderProjects();
-        });
-
-        clearSearchBtn.addEventListener('click', () => {
-            searchInput.value = '';
-            searchQuery = '';
-            clearSearchBtn.classList.add('hidden');
-            renderProjects();
-        });
-
-        resetFilterBtn.addEventListener('click', () => {
-            activeFilter = 'all';
-            searchQuery = '';
-            searchInput.value = '';
-            clearSearchBtn.classList.add('hidden');
-            filterButtons[0].click();
-        });
-
-        // -------------------------------------------------------------
-        // 3. EFEK 3D TILT PADA KARTU PROYEK & FOTO PROFIL
-        // -------------------------------------------------------------
-        function attachTiltEffect() {
-            document.querySelectorAll('.tilt-card').forEach(card => {
-                card.onmousemove = (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    const rotateX = ((y - centerY) / centerY) * -5;
-                    const rotateY = ((x - centerX) / centerX) * 5;
-                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
-                };
-                card.onmouseleave = () => {
-                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-                };
+            // Menu Mobile
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
             });
-        }
 
-        // -------------------------------------------------------------
-        // 4. EFEK TEKS MENGETIK OTOMATIS (TYPING EFFECT)
-        // -------------------------------------------------------------
-        const roles = [
-            "Konsultan Kebijakan Publik",
-            "Pengembang Web",
-            "Analis Digital Pemerintah"
-        ];
-        const typingEl = document.getElementById('typing-text');
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
+            function getCategoryColor(cat) {
+                switch (cat) {
+                    case 'web': return 'bg-royal/10 text-royal';
+                    case 'presentasi': return 'bg-tosca/10 text-tosca';
+                    case 'video': return 'bg-red-500/10 text-red-600';
+                    case 'riset': return 'bg-amberGold/10 text-amberGold';
+                    default: return 'bg-slate-100 text-slate-700';
+                }
+            }
 
-        function typeLoop() {
-            const currentRole = roles[roleIndex];
-            if (!isDeleting) {
-                typingEl.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
-                if (charIndex === currentRole.length) {
-                    isDeleting = true;
-                    setTimeout(typeLoop, 1800);
+            function getActionIcon(cat) {
+                switch (cat) {
+                    case 'video': return 'play-circle';
+                    case 'riset': return 'file-down';
+                    case 'presentasi': return 'presentation';
+                    default: return 'external-link';
+                }
+            }
+
+            function attachTiltEffect() {
+                document.querySelectorAll('.tilt-card').forEach(card => {
+                    card.onmousemove = (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5;
+                        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5;
+                        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+                    };
+                    card.onmouseleave = () => {
+                        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                    };
+                });
+            }
+
+            function renderProjects() {
+                const q = searchQuery.trim().toLowerCase();
+                const filtered = projects.filter(item => {
+                    const matchCat = activeFilter === 'all' || item.category === activeFilter;
+                    const matchSearch = !q ||
+                        item.title.toLowerCase().includes(q) ||
+                        item.description.toLowerCase().includes(q) ||
+                        item.categoryLabel.toLowerCase().includes(q);
+                    return matchCat && matchSearch;
+                });
+
+                projectCount.textContent = `Menampilkan ${filtered.length} dari ${projects.length} proyek`;
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '';
+                    emptyState.classList.remove('hidden');
                     return;
                 }
-            } else {
-                typingEl.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
-                if (charIndex === 0) {
-                    isDeleting = false;
-                    roleIndex = (roleIndex + 1) % roles.length;
-                }
+
+                emptyState.classList.add('hidden');
+                grid.innerHTML = filtered.map((p) => {
+                    const fallbackUrl = p.fallback || `https://placehold.co/600x380/0F172A/FFFFFF?text=${encodeURIComponent(p.title.slice(0, 20))}`;
+                    const badgeHtml = p.badge
+                        ? `<span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-md ${p.badge === 'BARU' ? 'bg-amberGold text-white' : p.badge === 'Unggulan' ? 'bg-modernPurple text-white' : 'bg-white/95 text-navy'}">${p.badge}</span>`
+                        : '';
+
+                    return `
+                    <article class="tilt-card group bg-white rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-52 overflow-hidden bg-slate-100">
+                                <img src="${p.image}"
+                                     alt="${p.title}"
+                                     loading="lazy"
+                                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                     onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent opacity-60"></div>
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 backdrop-blur-sm text-navy shadow-sm">
+                                    ${p.categoryLabel}
+                                </span>
+                                ${badgeHtml}
+                            </div>
+
+                            <div class="p-6 tilt-card-inner">
+                                <div class="inline-block w-10 h-1 rounded-full bg-gradient-to-r ${p.accent} mb-3"></div>
+                                <h3 class="font-display font-bold text-lg text-navy leading-snug mb-2 group-hover:text-royal transition-colors">
+                                    ${p.title}
+                                </h3>
+                                <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                                    ${p.description}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${getCategoryColor(p.category)}">
+                                ${p.category.toUpperCase()}
+                            </span>
+                            <a href="${p.link}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-sm font-bold text-royal hover:text-tosca transition-colors">
+                                ${p.actionText}
+                                <i data-lucide="${getActionIcon(p.category)}" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </article>`;
+                }).join('');
+
+                safeCreateIcons();
+                attachTiltEffect();
             }
-            setTimeout(typeLoop, isDeleting ? 45 : 85);
-        }
 
-        // -------------------------------------------------------------
-        // 5. ANIMASI PARTIKEL GEOMETRIS HALUS DI HERO
-        // -------------------------------------------------------------
-        const canvas = document.getElementById('hero-particles');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
+            // Filter Tombol
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove('active', 'bg-navy', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-slate-100', 'text-slate-700');
+                    });
+                    btn.classList.add('active', 'bg-navy', 'text-white', 'shadow-sm');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                    activeFilter = btn.dataset.filter;
+                    renderProjects();
+                });
+            });
 
-        function resizeCanvas() {
-            canvas.width = canvas.offsetWidth;
-            canvas.height = canvas.offsetHeight;
-        }
+            // Live Search
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !searchQuery);
+                renderProjects();
+            });
 
-        function initParticles() {
-            resizeCanvas();
-            particles = Array.from({ length: 34 }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 2.5 + 1,
-                dx: (Math.random() - 0.5) * 0.45,
-                dy: (Math.random() - 0.5) * 0.45,
-                color: ['#1E3A8A', '#0D9488', '#7C3AED', '#D97706'][Math.floor(Math.random() * 4)]
-            }));
-        }
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                renderProjects();
+            });
 
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                p.x += p.dx;
-                p.y += p.dy;
-                if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
-                if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+            resetFilterBtn.addEventListener('click', () => {
+                activeFilter = 'all';
+                searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                filterButtons[0].click();
+            });
 
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = p.color;
-                ctx.globalAlpha = 0.45;
-                ctx.fill();
+            // Efek Mengetik Otomatis
+            const roles = [
+                "Konsultan Kebijakan Publik",
+                "Pengembang Web",
+                "Analis Digital Pemerintah"
+            ];
+            const typingEl = document.getElementById('typing-text');
+            let roleIndex = 0, charIndex = 0, isDeleting = false;
 
-                for (let j = i + 1; j < particles.length; j++) {
-                    const p2 = particles[j];
-                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                    if (dist < 110) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = '#94A3B8';
-                        ctx.globalAlpha = 0.14 * (1 - dist / 110);
-                        ctx.lineWidth = 1;
-                        ctx.stroke();
+            function typeLoop() {
+                const currentRole = roles[roleIndex];
+                if (!isDeleting) {
+                    typingEl.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                    if (charIndex === currentRole.length) {
+                        isDeleting = true;
+                        setTimeout(typeLoop, 1800);
+                        return;
+                    }
+                } else {
+                    typingEl.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                    if (charIndex === 0) {
+                        isDeleting = false;
+                        roleIndex = (roleIndex + 1) % roles.length;
                     }
                 }
+                setTimeout(typeLoop, isDeleting ? 45 : 85);
             }
-            requestAnimationFrame(animateParticles);
-        }
 
-        // -------------------------------------------------------------
-        // 6. SCROLL REVEAL, MENU MOBILE & FORMULIR KONTAK
-        // -------------------------------------------------------------
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
+            // Partikel Geometris Hero
+            const canvas = document.getElementById('hero-particles');
+            if (canvas && canvas.getContext) {
+                const ctx = canvas.getContext('2d');
+                let particles = [];
+
+                function resizeCanvas() {
+                    canvas.width = canvas.offsetWidth;
+                    canvas.height = canvas.offsetHeight;
                 }
+
+                function initParticles() {
+                    resizeCanvas();
+                    particles = Array.from({ length: 32 }, () => ({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 2.5 + 1,
+                        dx: (Math.random() - 0.5) * 0.45,
+                        dy: (Math.random() - 0.5) * 0.45,
+                        color: ['#1E3A8A', '#0D9488', '#7C3AED', '#D97706'][Math.floor(Math.random() * 4)]
+                    }));
+                }
+
+                function animateParticles() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (let i = 0; i < particles.length; i++) {
+                        const p = particles[i];
+                        p.x += p.dx;
+                        p.y += p.dy;
+                        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.globalAlpha = 0.45;
+                        ctx.fill();
+
+                        for (let j = i + 1; j < particles.length; j++) {
+                            const p2 = particles[j];
+                            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                            if (dist < 110) {
+                                ctx.beginPath();
+                                ctx.moveTo(p.x, p.y);
+                                ctx.lineTo(p2.x, p2.y);
+                                ctx.strokeStyle = '#94A3B8';
+                                ctx.globalAlpha = 0.14 * (1 - dist / 110);
+                                ctx.lineWidth = 1;
+                                ctx.stroke();
+                            }
+                        }
+                    }
+                    requestAnimationFrame(animateParticles);
+                }
+
+                window.addEventListener('resize', resizeCanvas);
+                initParticles();
+                animateParticles();
+            }
+
+            // Formulir Kontak
+            const contactForm = document.getElementById('contact-form');
+            const formSuccess = document.getElementById('form-success');
+            const senderName = document.getElementById('sender-name');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                senderName.textContent = document.getElementById('nama').value.trim();
+                formSuccess.classList.remove('hidden');
+                contactForm.reset();
+                safeCreateIcons();
             });
-        }, { threshold: 0.12 });
 
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        mobileMenu.querySelectorAll('a').forEach(a => {
-            a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // Formulir Kontak tanpa alert()
-        const contactForm = document.getElementById('contact-form');
-        const formSuccess = document.getElementById('form-success');
-        const senderName = document.getElementById('sender-name');
-
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            senderName.textContent = document.getElementById('nama').value.trim();
-            formSuccess.classList.remove('hidden');
-            contactForm.reset();
-            lucide.createIcons();
-        });
-
-        // Inisialisasi saat halaman siap
-        window.addEventListener('resize', resizeCanvas);
-        window.onload = function () {
-            document.getElementById('year').textContent = new Date().getFullYear();
-            lucide.createIcons();
+            // Jalankan semuanya
+            safeCreateIcons();
             renderProjects();
             typeLoop();
-            initParticles();
-            animateParticles();
-        };
+        });
     </script>
 </body>
 </html>
