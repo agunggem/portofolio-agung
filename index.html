@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Ir. R. Agung Eko Pitono, MT</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        royal: '#1E3A8A',
+                        tosca: '#0D9488',
+                        amberGold: '#D97706',
+                        modernPurple: '#7C3AED',
+                        canvasBg: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi Latar Belakang Gradient Mesh yang Bergerak Halus */
+        .hero-mesh {
+            background-color: #F8FAFC;
+            background-image:
+                radial-gradient(at 10% 15%, rgba(30, 58, 138, 0.12) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(13, 148, 136, 0.14) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(124, 58, 237, 0.10) 0px, transparent 50%),
+                radial-gradient(at 90% 85%, rgba(217, 119, 6, 0.10) 0px, transparent 50%);
+            background-size: 200% 200%;
+            animation: meshMove 16s ease-in-out infinite alternate;
+        }
+        @keyframes meshMove {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 20% 100%; }
+        }
+
+        /* Animasi Kursor Efek Mengetik */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #0D9488;
+            font-weight: 700;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Animasi Muncul Saat Scroll (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Kartu Efek 3D Tilt & Elevasi */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease-out, box-shadow 0.3s ease;
+            will-change: transform;
+        }
+        .tilt-card:hover {
+            box-shadow: 0 22px 45px -12px rgba(15, 23, 42, 0.15);
+        }
+        .tilt-card-inner {
+            transform: translateZ(18px);
+        }
+
+        /* Custom Scrollbar Halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        /* Animasi Floating Blob Halus */
+        .float-slow {
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(3deg); }
+        }
+    </style>
+</head>
+<body class="bg-canvasBg text-slate-800 antialiased overflow-x-hidden selection:bg-tosca/20 selection:text-navy">
+
+    <!-- ==========================================
+         NAVIGASI UTAMA (Sticky Glassmorphism)
+    =========================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/75 backdrop-blur-lg border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+            <a href="#beranda" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy via-royal to-modernPurple flex items-center justify-center text-white font-display font-extrabold text-lg shadow-md group-hover:scale-105 transition-transform">
+                    AP
+                </div>
+                <div class="leading-tight hidden sm:block">
+                    <div class="font-display font-bold text-navy text-sm md:text-base">Ir. R. Agung Eko Pitono, MT</div>
+                    <div class="text-xs text-tosca font-medium">Kebijakan Publik &amp; Solusi Digital</div>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#beranda" class="hover:text-royal transition-colors">Beranda</a>
+                <a href="#portofolio" class="hover:text-royal transition-colors">Portofolio</a>
+                <a href="#keahlian" class="hover:text-royal transition-colors">Fokus Karya</a>
+                <a href="#kontak" class="px-4 py-2 rounded-full bg-navy text-white hover:bg-royal transition-all shadow-sm">Hubungi Saya</a>
+            </nav>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl text-navy hover:bg-slate-100 transition-colors">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pb-4 pt-2 space-y-2 shadow-lg">
+            <a href="#beranda" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Beranda</a>
+            <a href="#portofolio" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Portofolio</a>
+            <a href="#keahlian" class="block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Fokus Karya</a>
+            <a href="#kontak" class="block px-4 py-2.5 rounded-xl bg-navy text-white font-medium text-center mt-2">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION (Latar Bergerak & Typing Effect)
+    =========================================== -->
+    <section id="beranda" class="relative hero-mesh pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
+        <!-- Partikel Canvas Halus -->
+        <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
+
+        <!-- Ornamen Blur Dekoratif -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-modernPurple/10 rounded-full blur-3xl pointer-events-none float-slow"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-tosca/10 rounded-full blur-3xl pointer-events-none float-slow" style="animation-delay: -3s;"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Teks Utama -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-slate-200 shadow-sm text-xs sm:text-sm font-medium text-slate-700">
+                        <span class="w-2.5 h-2.5 rounded-full bg-tosca animate-pulse"></span>
+                        Tersedia untuk Konsultasi &amp; Kolaborasi Digital
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-navy leading-[1.12] tracking-tight">
+                        Ir. R. Agung Eko <span class="bg-gradient-to-r from-royal via-tosca to-modernPurple bg-clip-text text-transparent">Pitono, MT</span>
+                    </h1>
+
+                    <!-- Efek Teks Mengetik Otomatis -->
+                    <div class="h-10 flex items-center justify-center lg:justify-start">
+                        <span class="text-lg sm:text-2xl font-display font-bold text-slate-700">
+                            <span id="typing-text" class="typing-cursor"></span>
+                        </span>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        &ldquo;Mengubah Data &amp; Kebijakan Publik Menjadi Solusi Digital yang Berdampak untuk Indonesia.&rdquo;
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#portofolio" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-navy to-royal text-white font-semibold text-sm sm:text-base shadow-lg shadow-royal/25 hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            Jelajahi Portofolio
+                        </a>
+                        <a href="#kontak" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-navy border border-slate-300 font-semibold text-sm sm:text-base hover:border-tosca hover:text-tosca shadow-sm hover:-translate-y-0.5 transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Diskusi Proyek
+                        </a>
+                    </div>
+
+                    <!-- Statistik Ringkas -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 max-w-md mx-auto lg:mx-0 border-t border-slate-200/80">
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy">24+</div>
+                            <div class="text-xs sm:text-sm text-slate-500">Karya Digital</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-tosca">4</div>
+                            <div class="text-xs sm:text-sm text-slate-500">Kategori Utama</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-amberGold">NTT</div>
+                            <div class="text-xs sm:text-sm text-slate-500">Fokus &amp; Nasional</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Foto Profil dengan Efek Paralaks 3D -->
+                <div class="lg:col-span-5 flex justify-center reveal active">
+                    <div class="relative tilt-card w-72 sm:w-80 md:w-96 p-3 rounded-[2rem] bg-white/90 backdrop-blur-md border border-slate-200 shadow-2xl">
+                        <div class="relative overflow-hidden rounded-[1.5rem] aspect-[4/5] bg-slate-100">
+                            <!-- Menggunakan file foto Anda (image_6b5741.jpg) di folder yang sama -->
+                            <img src="image_6b5741.jpg"
+                                 alt="Ir. R. Agung Eko Pitono, MT"
+                                 class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x750/0F172A/FFFFFF?text=Agung+Eko+Pitono';">
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 via-navy/30 to-transparent p-5 text-white">
+                                <p class="text-xs font-semibold tracking-wider uppercase text-amber-300">Profil Profesional</p>
+                                <p class="font-display font-bold text-base mt-0.5">Transformasi Digital Sektor Publik</p>
+                            </div>
+                        </div>
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl border border-slate-100 px-4 py-3 flex items-center gap-3 tilt-card-inner">
+                            <div class="w-10 h-10 rounded-xl bg-tosca/15 text-tosca flex items-center justify-center">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div class="leading-tight">
+                                <div class="text-xs font-bold text-navy">Inovasi &amp; Riset</div>
+                                <div class="text-[11px] text-slate-500">Berbasis Data Aktual</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         RINGKASAN 4 FOKUS KARYA
+    =========================================== -->
+    <section id="keahlian" class="py-14 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-royal/40 hover:bg-white hover:shadow-md transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-royal/10 text-royal flex items-center justify-center mb-4">
+                        <i data-lucide="globe" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-navy text-base mb-1">Aplikasi Web &amp; Dasbor</h3>
+                    <p class="text-sm text-slate-600">Sistem informasi, chatbot AI, dan visualisasi data interaktif untuk pengambilan keputusan.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-tosca/40 hover:bg-white hover:shadow-md transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-tosca/10 text-tosca flex items-center justify-center mb-4">
+                        <i data-lucide="presentation" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-navy text-base mb-1">Presentasi Digital</h3>
+                    <p class="text-sm text-slate-600">Rancangan proyek perubahan &amp; advokasi kebijakan dalam format web yang persuasif.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-modernPurple/40 hover:bg-white hover:shadow-md transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-modernPurple/10 text-modernPurple flex items-center justify-center mb-4">
+                        <i data-lucide="video" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-navy text-base mb-1">Produksi Video</h3>
+                    <p class="text-sm text-slate-600">Konten edukasi digital, liputan strategis, dan bedah aplikasi melalui kanal YouTube.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-amberGold/40 hover:bg-white hover:shadow-md transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-amberGold/10 text-amberGold flex items-center justify-center mb-4">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-navy text-base mb-1">Analisis &amp; Riset</h3>
+                    <p class="text-sm text-slate-600">Kajian komparatif regulasi daerah dan naskah kebijakan berbasis bukti (PDF).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         BAGIAN PORTOFOLIO INTERAKTIF (Filter & Live Search)
+    =========================================== -->
+    <section id="portofolio" class="py-20 bg-canvasBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Bagian -->
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-tosca/10 text-tosca text-xs font-bold uppercase tracking-wider mb-3">
+                    Karya Pilihan
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-4">
+                    Koleksi Proyek &amp; Inovasi Digital
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Gunakan tombol kategori atau kolom pencarian di bawah ini untuk menemukan aplikasi web, presentasi strategis, video, dan dokumen riset.
+                </p>
+            </div>
+
+            <!-- Kontrol Filter & Kolom Pencarian -->
+            <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm mb-10 space-y-4 reveal">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <!-- Tombol Filter Kategori -->
+                    <div id="filter-buttons" class="flex flex-wrap gap-2">
+                        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-navy text-white shadow-sm">
+                            Semua
+                        </button>
+                        <button data-filter="web" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            Aplikasi Web &amp; Dasbor
+                        </button>
+                        <button data-filter="presentasi" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            Presentasi Digital
+                        </button>
+                        <button data-filter="video" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            Produksi Video
+                        </button>
+                        <button data-filter="riset" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            Analisis &amp; Riset
+                        </button>
+                    </div>
+
+                    <!-- Kolom Pencarian (Live Search) -->
+                    <div class="relative w-full lg:w-80">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input id="search-input"
+                               type="text"
+                               placeholder="Cari (misal: RPJMD, NTT, RUMIJA)..."
+                               class="w-full pl-11 pr-10 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all">
+                        <button id="clear-search" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy" aria-label="Hapus pencarian">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-500 px-1 pt-1 border-t border-slate-100">
+                    <span id="project-count">Menampilkan 22 proyek</span>
+                    <span>Arahkan kursor pada kartu untuk efek 3D</span>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Proyek (Dirender otomatis oleh JavaScript) -->
+            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+            <!-- State Kosong jika Pencarian Tidak Ditemukan -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+                <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-display font-bold text-navy text-lg mb-1">Proyek Tidak Ditemukan</h3>
+                <p class="text-sm text-slate-500 mb-5">Coba gunakan kata kunci lain atau pilih kategori &ldquo;Semua&rdquo;.</p>
+                <button id="reset-filter-btn" class="px-5 py-2.5 rounded-full bg-navy text-white text-sm font-semibold hover:bg-royal transition-colors">
+                    Tampilkan Semua Proyek
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         BAGIAN KONTAK & CALL TO ACTION (CTA)
+    =========================================== -->
+    <section id="kontak" class="py-20 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Info Kontak & Tombol Cepat -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-modernPurple/10 text-modernPurple text-xs font-bold uppercase tracking-wider">
+                        Mari Berkolaborasi
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy leading-tight">
+                        Punya Ide Proyek atau Kebutuhan Konsultasi?
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Jangan ragu untuk menghubungi saya terkait pengembangan aplikasi web, dasbor data pemerintahan, analisis kebijakan publik, maupun presentasi strategis.
+                    </p>
+
+                    <!-- Tombol Aksi Utama (Ganti nomor WA, Email, dan LinkedIn di bawah ini) -->
+                    <div class="space-y-3 pt-2">
+                        <!-- EDIT DI SINI: Ganti 6281234567890 dengan nomor WhatsApp Anda (awalan 62) -->
+                        <a href="https://wa.me/6281234567890?text=Halo%20Pak%20Agung,%20saya%20tertarik%20untuk%20berdiskusi%20tentang%20portofolio%20dan%20kolaborasi."
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-between p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 hover:bg-emerald-600 hover:text-white transition-all group">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white group-hover:bg-white group-hover:text-emerald-600 flex items-center justify-center transition-colors">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-sm">WhatsApp Langsung</div>
+                                    <div class="text-xs opacity-80">Respon cepat untuk diskusi proyek</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                        </a>
+
+                        <!-- EDIT DI SINI: Ganti alamat email Anda -->
+                        <a href="mailto:agung.pitono@example.com"
+                           class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200 text-navy hover:bg-royal hover:text-white hover:border-royal transition-all group">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-royal text-white group-hover:bg-white group-hover:text-royal flex items-center justify-center transition-colors">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-sm">Kirim Email</div>
+                                    <div class="text-xs opacity-80">agung.pitono@example.com</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                        </a>
+
+                        <!-- EDIT DI SINI: Ganti URL profil LinkedIn Anda -->
+                        <a href="https://www.linkedin.com/"
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200 text-navy hover:bg-sky-700 hover:text-white hover:border-sky-700 transition-all group">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-sky-700 text-white group-hover:bg-white group-hover:text-sky-700 flex items-center justify-center transition-colors">
+                                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-sm">LinkedIn</div>
+                                    <div class="text-xs opacity-80">Terhubung secara profesional</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+
+                    <!-- Tautan Media Sosial Lainnya -->
+                    <div class="pt-4">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Ikuti Media Sosial</div>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="https://www.facebook.com/agung.pitono.5" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition-all">
+                                <i data-lucide="facebook" class="w-4 h-4"></i> Facebook
+                            </a>
+                            <a href="https://www.tiktok.com/@agung.pitono2" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-900 hover:text-white text-xs font-semibold transition-all">
+                                <i data-lucide="music-2" class="w-4 h-4"></i> TikTok (@agung.pitono2)
+                            </a>
+                            <a href="https://www.youtube.com/@mudah_diingat" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-red-600 hover:text-white text-xs font-semibold transition-all">
+                                <i data-lucide="youtube" class="w-4 h-4"></i> YouTube (@mudah_diingat)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulir Pesan Sederhana -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                        <h3 class="font-display font-bold text-xl text-navy mb-2">Kirim Pesan Singkat</h3>
+                        <p class="text-sm text-slate-500 mb-6">Isi formulir di bawah ini dan pesan Anda akan langsung disiapkan.</p>
+
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="nama" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+                                    <input type="text" id="nama" required placeholder="Masukkan nama Anda"
+                                           class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Email</label>
+                                    <input type="email" id="email" required placeholder="nama@email.com"
+                                           class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="pesan" class="block text-xs font-semibold text-slate-700 mb-1.5">Pesan / Kebutuhan</label>
+                                <textarea id="pesan" rows="4" required placeholder="Ceritakan singkat proyek atau pertanyaan Anda..."
+                                          class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all resize-none"></textarea>
+                            </div>
+                            <button type="submit"
+                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-navy via-royal to-modernPurple text-white font-semibold text-sm shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Kirim Pesan Sekarang
+                            </button>
+                        </form>
+
+                        <!-- Notifikasi Sukses Modern (Tanpa alert()) -->
+                        <div id="form-success" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="font-bold">Pesan berhasil tercatat!</div>
+                                <div class="text-xs mt-0.5 opacity-90">Terima kasih, <span id="sender-name" class="font-semibold"></span>. Anda juga dapat langsung terhubung melalui tombol WhatsApp atau Email di samping.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="bg-navy text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div>&copy; <span id="year"></span> <span class="text-white font-semibold">Ir. R. Agung Eko Pitono, MT</span>. Hak Cipta Dilindungi.</div>
+            <div class="flex items-center gap-1.5">
+                <span>Dibangun dengan semangat inovasi digital untuk</span>
+                <span class="text-amber-400 font-semibold">Indonesia</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         DATA PROYEK & LOGIKA INTERAKTIF (JAVASCRIPT)
+    =========================================== -->
+    <script>
+        // -------------------------------------------------------------
+        // 1. DATA PROYEK LENGKAP
+        // Panduan: Untuk menambah proyek baru di masa depan, cukup
+        // salin salah satu blok {...} di dalam array `projects` di bawah ini.
+        // -------------------------------------------------------------
+        const projects = [
+            // === A. Aplikasi Web & Dasbor Interaktif ===
+            {
+                title: "LENTERA SIMATA v2",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                badge: "BARU",
+                description: "Aplikasi web berbasis AI terbaru yang dikembangkan di Google AI Studio untuk mendukung layanan dan inovasi digital secara interaktif.",
+                link: "https://lentera-simata-v2-2-1.ai.studio",
+                actionText: "Buka Aplikasi",
+                image: "https://placehold.co/600x380/7C3AED/FFFFFF?text=LENTERA+SIMATA+v2",
+                accent: "from-modernPurple to-tosca"
+            },
+            {
+                title: "Chatbot RPJMD NTT 2025-2029",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                badge: "Unggulan",
+                description: "Aplikasi chatbot AI interaktif untuk menjawab pertanyaan seputar dokumen Rencana Pembangunan Jangka Menengah Daerah Provinsi NTT 2025-2029.",
+                link: "https://chatbot-rpjmd-ntt-2025-2029.vercel.app/",
+                actionText: "Buka Aplikasi",
+                image: "https://placehold.co/600x380/0F172A/FFFFFF?text=Chatbot+RPJMD+NTT",
+                accent: "from-royal to-tosca"
+            },
+            {
+                title: "Kritik & Masukan OVOP",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                badge: "BARU",
+                description: "Platform web interaktif untuk menghimpun kritik, saran, dan masukan masyarakat dalam pengembangan program One Village One Product (OVOP).",
+                link: "https://kritik-ovop.vercel.app/",
+                actionText: "Buka Aplikasi",
+                image: "https://placehold.co/600x380/D97706/FFFFFF?text=Kritik+%26+Masukan+OVOP",
+                accent: "from-amberGold to-orange-500"
+            },
+            {
+                title: "AI Document Assistant",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                description: "Asisten dokumen berbasis AI yang memungkinkan pengguna mengunggah file PDF dan mengajukan pertanyaan terkait isi dokumen secara instan.",
+                link: "https://asisten-dokumen-aman-w9fl.vercel.app/",
+                actionText: "Buka Aplikasi",
+                image: "https://placehold.co/600x380/1E3A8A/FFFFFF?text=AI+Document+Assistant",
+                accent: "from-modernPurple to-royal"
+            },
+            {
+                title: "Dasbor Rencana Aksi Daerah (RAD) NTT",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                description: "Dasbor interaktif untuk pemantauan Rencana Aksi Daerah Provinsi NTT yang menampilkan data dan metrik kinerja program strategis secara visual.",
+                link: "https://dasborradntt.vercel.app/",
+                actionText: "Lihat Dasbor",
+                image: "https://placehold.co/600x380/0D9488/FFFFFF?text=Dasbor+RAD+NTT",
+                accent: "from-tosca to-emerald-600"
+            },
+            {
+                title: "Dasbor Data Dukcapil",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                description: "Dasbor visualisasi statistik kependudukan Dinas Kependudukan dan Pencatatan Sipil, seperti progres perekaman KTP-el dan kepemilikan akta.",
+                link: "https://dasbordukcapil.vercel.app/",
+                actionText: "Lihat Dasbor",
+                image: "https://placehold.co/600x380/0F172A/38BDF8?text=Dasbor+Dukcapil",
+                accent: "from-royal to-sky-600"
+            },
+            {
+                title: "Analisis Komparatif Regulasi RUMIJA",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                description: "Situs analitik yang membandingkan Peraturan Daerah terkait Ruang Milik Jalan (RUMIJA) di Surabaya, Denpasar, dan Kabupaten Badung.",
+                link: "https://analisis-rumija.vercel.app/",
+                actionText: "Buka Situs",
+                image: "https://placehold.co/600x380/1E293B/F59E0B?text=Analisis+RUMIJA",
+                accent: "from-navy to-amberGold"
+            },
+            {
+                title: "Dokumen Digital RPJMD NTT 2025-2029",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                description: "Penyajian dokumen Rencana Pembangunan Jangka Menengah Daerah Provinsi NTT 2025-2029 dalam format web digital yang interaktif dan mudah dijelajahi.",
+                link: "https://rpjmdntt-2025-2029.vercel.app/",
+                actionText: "Buka Dokumen",
+                image: "Dokumen Digital RPJMD NTT.png",
+                fallback: "https://placehold.co/600x380/1E3A8A/FFFFFF?text=Dokumen+Digital+RPJMD+NTT",
+                accent: "from-royal to-tosca"
+            },
+            {
+                title: "Simulasi Penilaian LGD",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                description: "Aplikasi web interaktif untuk simulasi penilaian Leaderless Group Discussion (LGD) sebagai alat bantu asesmen dan seleksi kompetensi.",
+                link: "https://simulasi-penilaian-lgd.vercel.app/",
+                actionText: "Coba Simulasi",
+                image: "https://placehold.co/600x380/7C3AED/FFFFFF?text=Simulasi+Penilaian+LGD",
+                accent: "from-modernPurple to-indigo-600"
+            },
+            {
+                title: "Visualisasi Flowchart Proses PUPR",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                description: "Halaman web interaktif yang memvisualisasikan diagram alir (flowchart) proses dan alur kerja teknis di lingkungan PUPR.",
+                link: "https://flowchartpupr.vercel.app/",
+                actionText: "Lihat Flowchart",
+                image: "https://placehold.co/600x380/0D9488/FFFFFF?text=Flowchart+PUPR",
+                accent: "from-tosca to-royal"
+            },
+            {
+                title: "Aplikasi Calon Sekda SBD",
+                category: "web",
+                categoryLabel: "Aplikasi Web & Dasbor",
+                description: "Halaman web interaktif visi dan misi strategis calon Sekretaris Daerah Kabupaten Sumba Barat Daya untuk mewujudkan Generasi Emas.",
+                link: "https://calon-sekda-sbd.vercel.app/",
+                actionText: "Buka Aplikasi",
+                image: "https://placehold.co/600x380/0F172A/FFFFFF?text=Aplikasi+Calon+Sekda+SBD",
+                accent: "from-navy to-royal"
+            },
+
+            // === B. Presentasi Digital & Proyek Perubahan ===
+            {
+                title: "GEBER-NTT: Kemandirian Fiskal Infrastruktur",
+                category: "presentasi",
+                categoryLabel: "Presentasi Digital",
+                description: "Proyek perubahan untuk mengatasi infrastruktur jalan di NTT melalui regulasi pemanfaatan Daerah Milik Jalan dan digitalisasi aset berbasis GIS.",
+                link: "https://pupr-beige.vercel.app/",
+                actionText: "Lihat Presentasi",
+                image: "https://placehold.co/600x380/1E3A8A/FCD34D?text=GEBER-NTT+Infrastruktur",
+                accent: "from-royal to-amberGold"
+            },
+            {
+                title: "KEUDA KEREN: Transformasi Keuangan Daerah NTT",
+                category: "presentasi",
+                categoryLabel: "Presentasi Digital",
+                description: "Inisiatif transformasi pengelolaan keuangan daerah dari fokus penyerapan anggaran menjadi penciptaan nilai (value for money) dan transparansi.",
+                link: "https://keuda.vercel.app/",
+                actionText: "Lihat Presentasi",
+                image: "https://placehold.co/600x380/0D9488/FFFFFF?text=KEUDA+KEREN+NTT",
+                accent: "from-tosca to-navy"
+            },
+            {
+                title: "DUKCAPIL MENJANGKAU: Inovasi Layanan Adminduk",
+                category: "presentasi",
+                categoryLabel: "Presentasi Digital",
+                description: "Strategi mengatasi tantangan geografis NTT melalui layanan bergerak 'Jemput Bola Plus' dan kolaborasi pentahelix layanan administrasi kependudukan.",
+                link: "https://dukcapil-omega.vercel.app/",
+                actionText: "Lihat Presentasi",
+                image: "https://placehold.co/600x380/0284C7/FFFFFF?text=DUKCAPIL+MENJANGKAU",
+                accent: "from-sky-600 to-royal"
+            },
+            {
+                title: "Panduan Optimalisasi Aset Daerah (DAMIJA)",
+                category: "presentasi",
+                categoryLabel: "Presentasi Digital",
+                description: "Presentasi interaktif sebagai panduan strategis optimalisasi pemanfaatan aset Daerah Milik Jalan (Damija) di Provinsi NTT.",
+                link: "https://pergubdamija.vercel.app/",
+                actionText: "Lihat Presentasi",
+                image: "5.png",
+                fallback: "https://placehold.co/600x380/0F172A/14B8A6?text=Panduan+DAMIJA+(5.png)",
+                accent: "from-navy to-tosca"
+            },
+            {
+                title: "Proyek 'Optimalisasi Aset' (Drimianto)",
+                category: "presentasi",
+                categoryLabel: "Presentasi Digital",
+                description: "Presentasi proyek perubahan untuk meningkatkan Pendapatan Asli Daerah (PAD) melalui tata kelola dan pemanfaatan aset daerah secara optimal.",
+                link: "https://presentasi-drimianto.vercel.app/",
+                actionText: "Lihat Presentasi",
+                image: "6.png",
+                fallback: "https://placehold.co/600x380/7C3AED/FFFFFF?text=Optimalisasi+Aset+(6.png)",
+                accent: "from-modernPurple to-royal"
+            },
+            {
+                title: "GERMASTA: Konservasi Mata Air NTT",
+                category: "presentasi",
+                categoryLabel: "Presentasi Digital",
+                description: "Gerakan Masyarakat Sadar Mata Air untuk mengatasi kondisi kritis 209 mata air di Provinsi NTT melalui kolaborasi pentahelix.",
+                link: "https://presentasi-konservasi-air.vercel.app/",
+                actionText: "Lihat Presentasi",
+                image: "https://placehold.co/600x380/059669/FFFFFF?text=GERMASTA+Konservasi+Air",
+                accent: "from-emerald-600 to-tosca"
+            },
+            {
+                title: "SIMBINA: Jasa Konstruksi NTT",
+                category: "presentasi",
+                categoryLabel: "Presentasi Digital",
+                description: "Sistem Informasi Manajemen Pembinaan Jasa Konstruksi guna meningkatkan efektivitas pembinaan dan pengawasan konstruksi di Provinsi NTT.",
+                link: "https://presentasi-simbina.vercel.app/",
+                actionText: "Lihat Presentasi",
+                image: "https://placehold.co/600x380/D97706/FFFFFF?text=SIMBINA+NTT",
+                accent: "from-amberGold to-royal"
+            },
+            {
+                title: "Strategi Konservasi Air Tanah Kab. Kupang",
+                category: "presentasi",
+                categoryLabel: "Presentasi Digital",
+                description: "Presentasi strategis mengenai konservasi air tanah di kawasan permukiman dan lahan kering Kabupaten Kupang oleh Dinas Lingkungan Hidup.",
+                link: "https://presentasi-konservasi-air-versi-2.vercel.app/",
+                actionText: "Lihat Presentasi",
+                image: "https://placehold.co/600x380/0D9488/FFFFFF?text=Konservasi+Air+Tanah+Kupang",
+                accent: "from-tosca to-sky-600"
+            },
+
+            // === C. Produksi Video & Konten Digital (YouTube) ===
+            {
+                title: "Produksi Video Terbaru (YouTube)",
+                category: "video",
+                categoryLabel: "Produksi Video",
+                badge: "BARU",
+                description: "Konten video terbaru dari kanal YouTube @mudah_diingat yang membahas inovasi, kebijakan publik, dan solusi digital secara visual dan mudah dipahami.",
+                link: "https://youtu.be/l_4cUmWIMIw?si=bK3iD-PQnTSP5dPv",
+                actionText: "Tonton di YouTube",
+                image: "https://img.youtube.com/vi/l_4cUmWIMIw/hqdefault.jpg",
+                fallback: "https://placehold.co/600x380/DC2626/FFFFFF?text=Video+YouTube+Terbaru",
+                accent: "from-red-600 to-rose-700"
+            },
+            {
+                title: "STRATEGI BARU PAD NTT! Komisi IV DPRD Sepakati Ranperda RUED & Utilitas",
+                category: "video",
+                categoryLabel: "Produksi Video",
+                badge: "Video",
+                description: "Komisi IV DPRD Provinsi NTT mengadakan rapat penting bersama mitra kerja (Biro Hukum, Dinas PUPR, ESDM, Perhubungan, Bapperida) membahas Ranperda Usul Prakarsa Propemperda 2026.",
+                link: "https://youtu.be/9my0kQZeKMg",
+                actionText: "Tonton di YouTube",
+                image: "https://img.youtube.com/vi/9my0kQZeKMg/hqdefault.jpg",
+                fallback: "https://placehold.co/600x380/DC2626/FFFFFF?text=YouTube+PAD+NTT",
+                accent: "from-red-600 to-rose-700"
+            },
+            {
+                title: "KMP: Sistem Ekonomi Desa | Mengelola 7 Usaha Koperasi dengan Otomatisasi",
+                category: "video",
+                categoryLabel: "Produksi Video",
+                badge: "Video",
+                description: "Membedah Aplikasi Koperasi Merah Putih (KMP), Sistem Operasi Digital Terpadu untuk Ekonomi Desa/Kelurahan sesuai Standar Akuntansi Kemenkop UKM No 2/2024.",
+                link: "https://www.youtube.com/@mudah_diingat",
+                actionText: "Buka Kanal YouTube",
+                image: "https://placehold.co/600x380/B91C1C/FFFFFF?text=KMP+Sistem+Ekonomi+Desa",
+                accent: "from-red-600 to-amberGold"
+            },
+
+            // === D. Analisis & Riset (Dokumen PDF Lokal) ===
+            {
+                title: "Analisis Komparatif Perda Pemanfaatan Rumija",
+                category: "riset",
+                categoryLabel: "Analisis & Riset",
+                badge: "PDF",
+                description: "Dokumen kajian komparatif Peraturan Daerah tentang pemanfaatan Ruang Milik Jalan (RUMIJA) lintas daerah sebagai referensi kebijakan.",
+                link: "Analisis Komparatif Perda Pemanfaatan Rumija.pdf",
+                actionText: "Buka Dokumen PDF",
+                image: "8.png",
+                fallback: "https://placehold.co/600x380/334155/FFFFFF?text=Kajian+Perda+Rumija+(8.png)",
+                accent: "from-slate-700 to-navy"
+            },
+            {
+                title: "Kajian Pemanfaatan Daerah Milik Jalan oleh Swasta",
+                category: "riset",
+                categoryLabel: "Analisis & Riset",
+                badge: "PDF",
+                description: "Telaah mendalam mengenai peluang, skema kemitraan, dan regulasi pemanfaatan Daerah Milik Jalan oleh pihak swasta untuk infrastruktur publik.",
+                link: "Pemanfaatan Daerah Milik Jalan Swasta.pdf",
+                actionText: "Buka Dokumen PDF",
+                image: "9.png",
+                fallback: "https://placehold.co/600x380/1E293B/F59E0B?text=Kajian+DMJ+Swasta+(9.png)",
+                accent: "from-amberGold to-navy"
+            }
+        ];
+
+        // -------------------------------------------------------------
+        // 2. RENDER KARTU PROYEK, FILTER KATEGORI & LIVE SEARCH
+        // -------------------------------------------------------------
+        const grid = document.getElementById('projects-grid');
+        const emptyState = document.getElementById('empty-state');
+        const projectCount = document.getElementById('project-count');
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+        let activeFilter = 'all';
+        let searchQuery = '';
+
+        function getCategoryColor(cat) {
+            switch (cat) {
+                case 'web': return 'bg-royal/10 text-royal';
+                case 'presentasi': return 'bg-tosca/10 text-tosca';
+                case 'video': return 'bg-red-500/10 text-red-600';
+                case 'riset': return 'bg-amberGold/10 text-amberGold';
+                default: return 'bg-slate-100 text-slate-700';
+            }
+        }
+
+        function getActionIcon(cat) {
+            switch (cat) {
+                case 'video': return 'play-circle';
+                case 'riset': return 'file-down';
+                case 'presentasi': return 'presentation';
+                default: return 'external-link';
+            }
+        }
+
+        function renderProjects() {
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = projects.filter(item => {
+                const matchCat = activeFilter === 'all' || item.category === activeFilter;
+                const matchSearch = !q ||
+                    item.title.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q) ||
+                    item.categoryLabel.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            projectCount.textContent = `Menampilkan ${filtered.length} dari ${projects.length} proyek`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map((p, idx) => {
+                const fallbackUrl = p.fallback || `https://placehold.co/600x380/0F172A/FFFFFF?text=${encodeURIComponent(p.title.slice(0, 20))}`;
+                const badgeHtml = p.badge
+                    ? `<span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-md ${p.badge === 'BARU' ? 'bg-amberGold text-white' : p.badge === 'Unggulan' ? 'bg-modernPurple text-white' : 'bg-white/95 text-navy'}">${p.badge}</span>`
+                    : '';
+
+                return `
+                <article class="tilt-card reveal active group bg-white rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col justify-between" style="transition-delay: ${Math.min(idx * 40, 240)}ms">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img src="${p.image}"
+                                 alt="${p.title}"
+                                 loading="lazy"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                 onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent opacity-60"></div>
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 backdrop-blur-sm text-navy shadow-sm">
+                                ${p.categoryLabel}
+                            </span>
+                            ${badgeHtml}
+                        </div>
+
+                        <div class="p-6 tilt-card-inner">
+                            <div class="inline-block w-10 h-1 rounded-full bg-gradient-to-r ${p.accent} mb-3"></div>
+                            <h3 class="font-display font-bold text-lg text-navy leading-snug mb-2 group-hover:text-royal transition-colors">
+                                ${p.title}
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                                ${p.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100">
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${getCategoryColor(p.category)}">
+                            ${p.category.toUpperCase()}
+                        </span>
+                        <a href="${p.link}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 text-sm font-bold text-royal hover:text-tosca transition-colors">
+                            ${p.actionText}
+                            <i data-lucide="${getActionIcon(p.category)}" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </article>`;
+            }).join('');
+
+            lucide.createIcons();
+            attachTiltEffect();
+        }
+
+        // Event Filter Tombol
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-navy', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.add('active', 'bg-navy', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+                activeFilter = btn.dataset.filter;
+                renderProjects();
+            });
+        });
+
+        // Event Live Search
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !searchQuery);
+            renderProjects();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            renderProjects();
+        });
+
+        resetFilterBtn.addEventListener('click', () => {
+            activeFilter = 'all';
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            filterButtons[0].click();
+        });
+
+        // -------------------------------------------------------------
+        // 3. EFEK 3D TILT PADA KARTU PROYEK & FOTO PROFIL
+        // -------------------------------------------------------------
+        function attachTiltEffect() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.onmousemove = (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+                };
+                card.onmouseleave = () => {
+                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                };
+            });
+        }
+
+        // -------------------------------------------------------------
+        // 4. EFEK TEKS MENGETIK OTOMATIS (TYPING EFFECT)
+        // -------------------------------------------------------------
+        const roles = [
+            "Konsultan Kebijakan Publik",
+            "Pengembang Web",
+            "Analis Digital Pemerintah"
+        ];
+        const typingEl = document.getElementById('typing-text');
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeLoop() {
+            const currentRole = roles[roleIndex];
+            if (!isDeleting) {
+                typingEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+                if (charIndex === currentRole.length) {
+                    isDeleting = true;
+                    setTimeout(typeLoop, 1800);
+                    return;
+                }
+            } else {
+                typingEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                }
+            }
+            setTimeout(typeLoop, isDeleting ? 45 : 85);
+        }
+
+        // -------------------------------------------------------------
+        // 5. ANIMASI PARTIKEL GEOMETRIS HALUS DI HERO
+        // -------------------------------------------------------------
+        const canvas = document.getElementById('hero-particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+
+        function initParticles() {
+            resizeCanvas();
+            particles = Array.from({ length: 34 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.5 + 1,
+                dx: (Math.random() - 0.5) * 0.45,
+                dy: (Math.random() - 0.5) * 0.45,
+                color: ['#1E3A8A', '#0D9488', '#7C3AED', '#D97706'][Math.floor(Math.random() * 4)]
+            }));
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.dx;
+                p.y += p.dy;
+                if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = 0.45;
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 110) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = '#94A3B8';
+                        ctx.globalAlpha = 0.14 * (1 - dist / 110);
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        // -------------------------------------------------------------
+        // 6. SCROLL REVEAL, MENU MOBILE & FORMULIR KONTAK
+        // -------------------------------------------------------------
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Formulir Kontak tanpa alert()
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+        const senderName = document.getElementById('sender-name');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            senderName.textContent = document.getElementById('nama').value.trim();
+            formSuccess.classList.remove('hidden');
+            contactForm.reset();
+            lucide.createIcons();
+        });
+
+        // Inisialisasi saat halaman siap
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            lucide.createIcons();
+            renderProjects();
+            typeLoop();
+            initParticles();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
