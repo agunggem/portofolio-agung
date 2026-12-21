@@ -1,1067 +1,1334 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio | Ir. R. Agung Eko Pitono, MT</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: '#0F172A',
-                        royal: '#1E3A8A',
-                        tosca: '#0D9488',
-                        amberGold: '#D97706',
-                        modernPurple: '#7C3AED',
-                        canvasBg: '#F8FAFC',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 84px;
-        }
-
-        /* Animasi Latar Belakang Gradient Mesh */
-        .hero-mesh {
-            background-color: #F8FAFC;
-            background-image:
-                radial-gradient(at 10% 15%, rgba(30, 58, 138, 0.12) 0px, transparent 50%),
-                radial-gradient(at 85% 20%, rgba(13, 148, 136, 0.14) 0px, transparent 50%),
-                radial-gradient(at 50% 80%, rgba(124, 58, 237, 0.10) 0px, transparent 50%),
-                radial-gradient(at 90% 85%, rgba(217, 119, 6, 0.10) 0px, transparent 50%);
-            background-size: 200% 200%;
-            animation: meshMove 16s ease-in-out infinite alternate;
-        }
-        @keyframes meshMove {
-            0% { background-position: 0% 0%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 20% 100%; }
-        }
-
-        /* Kursor Efek Mengetik */
-        .typing-cursor::after {
-            content: '|';
-            animation: blink 0.8s infinite;
-            color: #0D9488;
-            font-weight: 700;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        /* Kartu Efek 3D Tilt & Elevasi */
-        .tilt-card {
-            transform-style: preserve-3d;
-            transition: transform 0.25s ease-out, box-shadow 0.3s ease;
-            will-change: transform;
-        }
-        .tilt-card:hover {
-            box-shadow: 0 22px 45px -12px rgba(15, 23, 42, 0.15);
-        }
-        .tilt-card-inner {
-            transform: translateZ(16px);
-        }
-
-        /* Animasi Floating Blob Halus */
-        .float-slow {
-            animation: floatSlow 8s ease-in-out infinite;
-        }
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-14px) rotate(3deg); }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #F1F5F9; }
-        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio | Ir. R. Agung Eko Pitono, MT — Kebijakan Publik & Solusi Digital</title>
+  <meta name="description" content="Portofolio Ir. R. Agung Eko Pitono, MT: 30+ aplikasi web, dasbor data, presentasi proyek perubahan, produksi video, dan kajian kebijakan publik berbasis bukti untuk NTT dan Indonesia." />
+  <meta property="og:title" content="Portofolio | Ir. R. Agung Eko Pitono, MT" />
+  <meta property="og:description" content="Mengubah Data & Kebijakan Publik Menjadi Solusi Digital yang Berdampak untuk Indonesia." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23F8FAFC'%3EAP%3C/text%3E%3Ccircle cx='49' cy='15' r='5' fill='%230D9488'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #F8FAFC;
+      --card: #FFFFFF;
+      --content: #F1F5F9;
+      --foreground: #0F172A;
+      --muted-foreground: #475569;
+      --border: #E2E8F0;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .font-display {
+      font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+    .hero-surface {
+      background:
+        radial-gradient(ellipse 65% 55% at 88% 12%, rgba(13, 148, 136, 0.11), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 8% 88%, rgba(194, 65, 12, 0.08), transparent 65%),
+        linear-gradient(180deg, var(--background, #f8fafc) 0%, var(--card, #ffffff) 100%);
+    }
+    .nav-active {
+      color: var(--foreground, #0f172a);
+      font-weight: 600;
+    }
+    .card-lift {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -18px rgba(15, 23, 42, 0.16);
+    }
+    .cover-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .modal-backdrop {
+      animation: fadeIn 0.18s ease-out;
+    }
+    .modal-panel {
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Manual line-clamp utility for crisp card alignment */
+    .clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
 </head>
-<body class="bg-canvasBg text-slate-800 antialiased overflow-x-hidden selection:bg-tosca/20 selection:text-navy">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased overflow-x-hidden m-0 p-0">
 
-    <!-- ==========================================
-         NAVIGASI UTAMA
-    =========================================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-lg border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
-            <a href="#beranda" class="nav-link flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy via-royal to-modernPurple flex items-center justify-center text-white font-display font-extrabold text-lg shadow-md group-hover:scale-105 transition-transform">
-                    AP
-                </div>
-                <div class="leading-tight hidden sm:block">
-                    <div class="font-display font-bold text-navy text-sm md:text-base">Ir. R. Agung Eko Pitono, MT</div>
-                    <div class="text-xs text-tosca font-medium">Kebijakan Publik &amp; Solusi Digital</div>
-                </div>
-            </a>
-
-            <!-- Menu Desktop -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-                <a href="#beranda" class="nav-link hover:text-royal transition-colors">Beranda</a>
-                <a href="#portofolio" class="nav-link hover:text-royal transition-colors">Portofolio</a>
-                <a href="#keahlian" class="nav-link hover:text-royal transition-colors">Fokus Karya</a>
-                <a href="#kontak" class="nav-link px-4 py-2 rounded-full bg-navy text-white hover:bg-royal transition-all shadow-sm">Hubungi Saya</a>
-            </nav>
-
-            <!-- Tombol Menu Mobile -->
-            <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl text-navy hover:bg-slate-100 transition-colors">
-                <i data-lucide="menu" class="w-6 h-6"></i>
-            </button>
+  <!-- =========================================================
+       NAVBAR — Urutan selaras dengan alur halaman
+  ========================================================== -->
+  <header id="navbar" class="sticky top-0 z-40 bg-[var(--card)]/90 backdrop-blur-md border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#beranda" class="nav-link flex items-center gap-3 min-w-0">
+        <div class="relative w-10 h-10 shrink-0 rounded-xl bg-[#0F172A] text-white flex items-center justify-center font-display font-extrabold text-sm shadow-sm">
+          AP
+          <span class="w-2.5 h-2.5 rounded-full bg-[#0D9488] ring-2 ring-[var(--card)] absolute -top-0.5 -right-0.5"></span>
         </div>
-
-        <!-- Dropdown Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pb-4 pt-2 space-y-2 shadow-lg">
-            <a href="#beranda" class="nav-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Beranda</a>
-            <a href="#portofolio" class="nav-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Portofolio</a>
-            <a href="#keahlian" class="nav-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-slate-100 font-medium">Fokus Karya</a>
-            <a href="#kontak" class="nav-link block px-4 py-2.5 rounded-xl bg-navy text-white font-medium text-center mt-2">Hubungi Saya</a>
+        <div class="leading-tight truncate">
+          <div class="font-display font-bold text-sm sm:text-base text-[var(--foreground)] truncate">Ir. R. Agung Eko Pitono, MT</div>
+          <div class="text-xs text-[#0D9488] font-medium truncate">Kebijakan Publik &amp; Solusi Digital</div>
         </div>
-    </header>
+      </a>
 
-    <!-- ==========================================
-         HERO SECTION
-    =========================================== -->
-    <section id="beranda" class="relative hero-mesh pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden">
-        <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
+      <!-- Desktop Nav (urutan sesuai section DOM) -->
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm text-[var(--muted-foreground)] shrink-0">
+        <a href="#beranda" class="nav-link hover:text-[var(--foreground)] transition-colors">Beranda</a>
+        <a href="#keahlian" class="nav-link hover:text-[var(--foreground)] transition-colors">Fokus Karya</a>
+        <a href="#portofolio" class="nav-link hover:text-[var(--foreground)] transition-colors">Portofolio</a>
+        <a href="#profil" class="nav-link hover:text-[var(--foreground)] transition-colors">Profil</a>
+        <a href="#kontak" class="nav-link inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0F172A] text-white font-semibold hover:bg-[#1E3A8A] transition-colors shadow-sm">
+          Hubungi Saya
+        </a>
+      </nav>
 
-        <div class="absolute top-20 right-10 w-72 h-72 bg-modernPurple/10 rounded-full blur-3xl pointer-events-none float-slow"></div>
-        <div class="absolute bottom-10 left-10 w-80 h-80 bg-tosca/10 rounded-full blur-3xl pointer-events-none float-slow" style="animation-delay: -3s;"></div>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobile-menu"
+              class="md:hidden p-2 rounded-xl border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- Kolom Teks Utama -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-slate-200 shadow-sm text-xs sm:text-sm font-medium text-slate-700">
-                        <span class="w-2.5 h-2.5 rounded-full bg-tosca animate-pulse"></span>
-                        Tersedia untuk Konsultasi &amp; Kolaborasi Digital
-                    </div>
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[var(--card)] border-t border-[var(--border)] px-4 py-3 space-y-1 shadow-lg">
+      <a href="#beranda" class="nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[var(--foreground)] hover:bg-[var(--content)]">Beranda</a>
+      <a href="#keahlian" class="nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[var(--foreground)] hover:bg-[var(--content)]">Fokus Karya</a>
+      <a href="#portofolio" class="nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[var(--foreground)] hover:bg-[var(--content)]">Portofolio</a>
+      <a href="#profil" class="nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-[var(--foreground)] hover:bg-[var(--content)]">Profil</a>
+      <a href="#kontak" class="nav-link block mt-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#0F172A] text-white text-center">Hubungi Saya</a>
+    </div>
+  </header>
 
-                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-navy leading-[1.12] tracking-tight">
-                        Ir. R. Agung Eko <span class="bg-gradient-to-r from-royal via-tosca to-modernPurple bg-clip-text text-transparent">Pitono, MT</span>
-                    </h1>
+  <main id="main-content">
+    <!-- =========================================================
+         HERO SECTION — Bersih, Berwibawa, Tanpa Overlap
+    ========================================================== -->
+    <section id="beranda" class="hero-surface border-b border-[var(--border)] py-14 sm:py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Kolom Teks -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#0D9488]">
+              Konsultan Kebijakan Publik &bull; Analis Digital Pemerintah
+            </p>
 
-                    <!-- Efek Teks Mengetik Otomatis -->
-                    <div class="h-10 flex items-center justify-center lg:justify-start">
-                        <span class="text-lg sm:text-2xl font-display font-bold text-slate-700">
-                            <span id="typing-text" class="typing-cursor">Konsultan Kebijakan Publik</span>
-                        </span>
-                    </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] text-[var(--foreground)] leading-[1.08]">
+              Ir. R. Agung Eko Pitono, MT
+            </h1>
 
-                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        &ldquo;Mengubah Data &amp; Kebijakan Publik Menjadi Solusi Digital yang Berdampak untuk Indonesia.&rdquo;
-                    </p>
+            <p class="text-base sm:text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              &ldquo;Mengubah Data &amp; Kebijakan Publik Menjadi Solusi Digital yang Berdampak untuk Indonesia.&rdquo; Merancang dasbor eksekutif, portal AI, presentasi proyek perubahan, dan kajian regulasi daerah berbasis bukti.
+            </p>
 
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#portofolio" class="nav-link inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-navy to-royal text-white font-semibold text-sm sm:text-base shadow-lg shadow-royal/25 hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer">
-                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                            Jelajahi Portofolio
-                        </a>
-                        <a href="#kontak" class="nav-link inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-navy border border-slate-300 font-semibold text-sm sm:text-base hover:border-tosca hover:text-tosca shadow-sm hover:-translate-y-0.5 transition-all cursor-pointer">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            Diskusi Proyek
-                        </a>
-                    </div>
-
-                    <!-- Statistik Ringkas -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 max-w-md mx-auto lg:mx-0 border-t border-slate-200/80">
-                        <div>
-                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-navy">26+</div>
-                            <div class="text-xs sm:text-sm text-slate-500">Karya Digital</div>
-                        </div>
-                        <div>
-                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-tosca">4</div>
-                            <div class="text-xs sm:text-sm text-slate-500">Kategori Utama</div>
-                        </div>
-                        <div>
-                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-amberGold">NTT</div>
-                            <div class="text-xs sm:text-sm text-slate-500">Fokus &amp; Nasional</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kolom Foto Profil -->
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative tilt-card w-72 sm:w-80 md:w-96 p-3 rounded-[2rem] bg-white/90 backdrop-blur-md border border-slate-200 shadow-2xl">
-                        <div class="relative overflow-hidden rounded-[1.5rem] aspect-[4/5] bg-slate-100">
-                            <img src="image_6b5741.jpg"
-                                 alt="Ir. R. Agung Eko Pitono, MT"
-                                 class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
-                                 onerror="this.onerror=null; this.src='https://placehold.co/600x750/0F172A/FFFFFF?text=Agung+Eko+Pitono';">
-                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 via-navy/30 to-transparent p-5 text-white">
-                                <p class="text-xs font-semibold tracking-wider uppercase text-amber-300">Profil Profesional</p>
-                                <p class="font-display font-bold text-base mt-0.5">Transformasi Digital Sektor Publik</p>
-                            </div>
-                        </div>
-                        <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl border border-slate-100 px-4 py-3 flex items-center gap-3 tilt-card-inner">
-                            <div class="w-10 h-10 rounded-xl bg-tosca/15 text-tosca flex items-center justify-center">
-                                <i data-lucide="award" class="w-5 h-5"></i>
-                            </div>
-                            <div class="leading-tight">
-                                <div class="text-xs font-bold text-navy">Inovasi &amp; Riset</div>
-                                <div class="text-[11px] text-slate-500">Berbasis Data Aktual</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+              <a href="#portofolio" class="nav-link inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#1E3A8A] transition-colors shadow-sm">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Jelajahi 30 Karya
+              </a>
+              <a href="https://wa.me/6285172481940?text=Halo%20Pak%20Agung%2C%20saya%20melihat%20portofolio%20Bapak%20dan%20tertarik%20untuk%20berdiskusi."
+                 target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0D9488] text-white text-sm font-semibold hover:bg-[#0F766E] transition-colors shadow-sm">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.94 9.94 0 0 0-8.46 15.17L2 22l4.98-1.53A9.94 9.94 0 1 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.4.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.6 1.98 1.1.98 2.02 1.29 2.3 1.43.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+                Diskusi via WhatsApp
+              </a>
             </div>
+
+            <!-- Statistik Ringkas -->
+            <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-6 mt-2 border-t border-[var(--border)] max-w-lg mx-auto lg:mx-0">
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-[var(--foreground)] tabular-nums">30+</div>
+                <div class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">Karya Digital</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#0D9488] tabular-nums">4</div>
+                <div class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">Bidang Utama</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#C2410C]">NTT</div>
+                <div class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">Fokus &amp; Nasional</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Foto Profil — Caption terpisah rapi di bawah foto (0 overlap!) -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <figure class="w-full max-w-[360px] rounded-3xl bg-[var(--card)] border border-[var(--border)] shadow-xl overflow-hidden">
+              <div class="aspect-square bg-[var(--content)] overflow-hidden">
+                <img src="image_6b5741.jpg"
+                     alt="Potret Ir. R. Agung Eko Pitono, MT mengenakan batik"
+                     class="w-full h-full object-cover object-top" />
+              </div>
+              <figcaption class="p-5 space-y-3 bg-[var(--card)] border-t border-[var(--border)]">
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-[#C2410C]">Profil Profesional</div>
+                  <div class="font-display font-bold text-base text-[var(--foreground)] mt-0.5">Transformasi Digital Sektor Publik</div>
+                </div>
+                <div class="flex items-center gap-3 pt-3 border-t border-[var(--border)]">
+                  <div class="w-9 h-9 shrink-0 rounded-xl bg-[#0D9488]/12 text-[#0D9488] flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                  </div>
+                  <div class="leading-tight">
+                    <div class="text-xs font-bold text-[var(--foreground)]">Inovasi &amp; Riset Berbasis Data</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">Tersedia untuk konsultasi &amp; kolaborasi</div>
+                  </div>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- ==========================================
-         RINGKASAN 4 FOKUS KARYA
-    =========================================== -->
-    <section id="keahlian" class="py-14 bg-white border-y border-slate-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-royal/40 hover:bg-white hover:shadow-md transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-royal/10 text-royal flex items-center justify-center mb-4">
-                        <i data-lucide="globe" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-navy text-base mb-1">Aplikasi Web &amp; Dasbor</h3>
-                    <p class="text-sm text-slate-600">Sistem informasi, portal AI, chatbot, dan visualisasi data interaktif untuk pengambilan keputusan.</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-tosca/40 hover:bg-white hover:shadow-md transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-tosca/10 text-tosca flex items-center justify-center mb-4">
-                        <i data-lucide="presentation" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-navy text-base mb-1">Presentasi Digital</h3>
-                    <p class="text-sm text-slate-600">Rancangan proyek perubahan &amp; advokasi kebijakan dalam format web yang persuasif.</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-modernPurple/40 hover:bg-white hover:shadow-md transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-modernPurple/10 text-modernPurple flex items-center justify-center mb-4">
-                        <i data-lucide="video" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-navy text-base mb-1">Produksi Video</h3>
-                    <p class="text-sm text-slate-600">Konten edukasi digital, liputan strategis, dan bedah aplikasi melalui kanal YouTube.</p>
-                </div>
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/70 hover:border-amberGold/40 hover:bg-white hover:shadow-md transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-amberGold/10 text-amberGold flex items-center justify-center mb-4">
-                        <i data-lucide="file-text" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-navy text-base mb-1">Analisis &amp; Riset</h3>
-                    <p class="text-sm text-slate-600">Kajian komparatif regulasi daerah, panduan AI, dan naskah kebijakan berbasis bukti (PDF).</p>
-                </div>
-            </div>
+    <!-- =========================================================
+         FOKUS KARYA — Heading hierarchy benar (h2 → h3)
+    ========================================================== -->
+    <section id="keahlian" class="py-16 sm:py-20 bg-[var(--card)] border-b border-[var(--border)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#0D9488] mb-2">Fokus Karya</p>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[var(--foreground)]">
+              Empat Pilar Inovasi Digital &amp; Kebijakan
+            </h2>
+          </div>
+          <p class="text-sm text-[var(--muted-foreground)] max-w-sm">
+            Menggabungkan pemahaman regulasi pemerintahan dengan eksekusi teknologi web, AI, dan komunikasi visual.
+          </p>
         </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <button type="button" data-quick-filter="web" class="quick-filter-card text-left p-6 rounded-2xl bg-[var(--background)] border border-[var(--border)] hover:border-[#1E3A8A]/50 transition-all card-lift">
+            <div class="w-11 h-11 rounded-xl bg-[#1E3A8A]/10 text-[#1E3A8A] flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-display font-bold text-base text-[var(--foreground)]">Aplikasi Web &amp; Dasbor</h3>
+              <span class="text-xs font-semibold text-[#1E3A8A] tabular-nums">12</span>
+            </div>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Sistem informasi, portal AI, chatbot dokumen, dan visualisasi data interaktif untuk pengambilan keputusan.</p>
+          </button>
+
+          <button type="button" data-quick-filter="presentasi" class="quick-filter-card text-left p-6 rounded-2xl bg-[var(--background)] border border-[var(--border)] hover:border-[#0D9488]/50 transition-all card-lift">
+            <div class="w-11 h-11 rounded-xl bg-[#0D9488]/10 text-[#0D9488] flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>
+            </div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-display font-bold text-base text-[var(--foreground)]">Presentasi Digital</h3>
+              <span class="text-xs font-semibold text-[#0D9488] tabular-nums">8</span>
+            </div>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Rancangan proyek perubahan &amp; advokasi kebijakan publik dalam format web yang persuasif.</p>
+          </button>
+
+          <button type="button" data-quick-filter="video" class="quick-filter-card text-left p-6 rounded-2xl bg-[var(--background)] border border-[var(--border)] hover:border-[#DC2626]/50 transition-all card-lift">
+            <div class="w-11 h-11 rounded-xl bg-[#DC2626]/10 text-[#DC2626] flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-display font-bold text-base text-[var(--foreground)]">Produksi Video</h3>
+              <span class="text-xs font-semibold text-[#DC2626] tabular-nums">7</span>
+            </div>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Konten edukasi digital, liputan strategis DPRD, dan bedah aplikasi melalui kanal YouTube.</p>
+          </button>
+
+          <button type="button" data-quick-filter="riset" class="quick-filter-card text-left p-6 rounded-2xl bg-[var(--background)] border border-[var(--border)] hover:border-[#C2410C]/50 transition-all card-lift">
+            <div class="w-11 h-11 rounded-xl bg-[#C2410C]/10 text-[#C2410C] flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-display font-bold text-base text-[var(--foreground)]">Analisis &amp; Riset</h3>
+              <span class="text-xs font-semibold text-[#C2410C] tabular-nums">3</span>
+            </div>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">Kajian komparatif regulasi daerah, panduan AI, dan naskah kebijakan berbasis bukti (PDF).</p>
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- ==========================================
-         BAGIAN PORTOFOLIO INTERAKTIF
-    =========================================== -->
-    <section id="portofolio" class="py-20 bg-canvasBg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-tosca/10 text-tosca text-xs font-bold uppercase tracking-wider mb-3">
-                    Karya Pilihan
-                </span>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-4">
-                    Koleksi Proyek &amp; Inovasi Digital
-                </h2>
-                <p class="text-slate-600 text-base">
-                    Gunakan tombol kategori atau kolom pencarian di bawah ini untuk menemukan aplikasi web, presentasi strategis, video, dan dokumen riset.
-                </p>
+    <!-- =========================================================
+         KOLEKSI PORTOFOLIO INTERAKTIF
+    ========================================================== -->
+    <section id="portofolio" class="py-16 sm:py-20 bg-[var(--background)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#0D9488] mb-2">Karya Pilihan</p>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-[var(--foreground)] mb-3">
+            Koleksi Proyek &amp; Inovasi Digital
+          </h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)]">
+            Saring berdasarkan kategori atau cari kata kunci untuk menjelajahi setiap aplikasi, presentasi, video, dan kajian riset.
+          </p>
+        </div>
+
+        <!-- Bar Kontrol Filter & Pencarian -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 sm:p-4 mb-8 shadow-sm space-y-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div id="filter-buttons" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              <button type="button" data-filter="all" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#0F172A] text-white transition-colors">Semua (30)</button>
+              <button type="button" data-filter="web" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[var(--content)] text-[var(--foreground)] hover:opacity-80 transition-colors">Web &amp; Dasbor (12)</button>
+              <button type="button" data-filter="presentasi" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[var(--content)] text-[var(--foreground)] hover:opacity-80 transition-colors">Presentasi (8)</button>
+              <button type="button" data-filter="video" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[var(--content)] text-[var(--foreground)] hover:opacity-80 transition-colors">Video (7)</button>
+              <button type="button" data-filter="riset" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[var(--content)] text-[var(--foreground)] hover:opacity-80 transition-colors">Riset &amp; PDF (3)</button>
             </div>
 
-            <!-- Kontrol Filter & Pencarian -->
-            <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm mb-10 space-y-4">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div id="filter-buttons" class="flex flex-wrap gap-2">
-                        <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-navy text-white shadow-sm">
-                            Semua
-                        </button>
-                        <button type="button" data-filter="web" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
-                            Aplikasi Web &amp; Dasbor
-                        </button>
-                        <button type="button" data-filter="presentasi" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
-                            Presentasi Digital
-                        </button>
-                        <button type="button" data-filter="video" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
-                            Produksi Video
-                        </button>
-                        <button type="button" data-filter="riset" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
-                            Analisis &amp; Riset
-                        </button>
-                    </div>
+            <div class="relative w-full lg:w-72 shrink-0">
+              <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="search-input" type="search" placeholder="Cari proyek (RPJMD, NTT, AI)..."
+                     class="w-full pl-10 pr-9 py-2 rounded-full bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/40 focus:border-[#0D9488] transition-all" />
+              <button id="clear-search" type="button" aria-label="Hapus pencarian"
+                      class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
 
-                    <div class="relative w-full lg:w-80">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                        <input id="search-input"
-                               type="text"
-                               placeholder="Cari (misal: NotebookLM, RPJMD, NTT)..."
-                               class="w-full pl-11 pr-10 py-2.5 rounded-full bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all">
-                        <button id="clear-search" type="button" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy" aria-label="Hapus pencarian">
-                            <i data-lucide="x" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="flex items-center justify-between text-xs text-slate-500 px-1 pt-1 border-t border-slate-100">
-                    <span id="project-count">Menampilkan 26 proyek</span>
-                    <span>Arahkan kursor pada kartu untuk efek 3D</span>
-                </div>
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-1 pt-2 border-t border-[var(--border)]">
+            <span id="project-count">Menampilkan 30 dari 30 proyek</span>
+            <span>Klik <strong>Detail</strong> untuk ringkasan lengkap</span>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Proyek -->
+        <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-14 px-6 bg-[var(--card)] rounded-3xl border border-[var(--border)]">
+          <div class="w-14 h-14 rounded-2xl bg-[var(--content)] text-[var(--muted-foreground)] flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-[var(--foreground)] mb-1">Proyek Tidak Ditemukan</h3>
+          <p class="text-sm text-[var(--muted-foreground)] mb-5">Coba kata kunci lain atau kembalikan ke semua kategori.</p>
+          <button id="reset-filter-btn" type="button" class="px-5 py-2.5 rounded-full bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#1E3A8A] transition-colors">
+            Tampilkan Semua Proyek
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROFIL & PENDEKATAN KERJA (Baru!)
+    ========================================================== -->
+    <section id="profil" class="py-16 sm:py-20 bg-[var(--card)] border-y border-[var(--border)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#C2410C]">Tentang &amp; Pendekatan</p>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[var(--foreground)] leading-tight">
+              Menjembatani Kebijakan Publik dengan Implementasi Teknologi
+            </h2>
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+              Setiap inisiatif dirancang bukan hanya untuk tampil menarik secara visual, tetapi untuk memperjelas data pembangunan, mempercepat layanan masyarakat, dan mendukung keputusan pimpinan daerah secara terukur.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xs font-bold text-[#0D9488] tabular-nums mb-2">01</div>
+              <h3 class="font-display font-bold text-sm text-[var(--foreground)] mb-1.5">Berbasis Regulasi &amp; Bukti</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">Mengacu pada dokumen resmi seperti RPJMD, RAD, Pergub, dan kajian komparatif lintas daerah.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xs font-bold text-[#1E3A8A] tabular-nums mb-2">02</div>
+              <h3 class="font-display font-bold text-sm text-[var(--foreground)] mb-1.5">Adaptif &amp; Ramah AI</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">Memanfaatkan NotebookLM, chatbot dokumen, dan visualisasi interaktif agar mudah dipahami publik.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-xs font-bold text-[#C2410C] tabular-nums mb-2">03</div>
+              <h3 class="font-display font-bold text-sm text-[var(--foreground)] mb-1.5">Fokus Dampak Daerah</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">Mendukung efisiensi fiskal, infrastruktur, kependudukan, dan pemberdayaan ekonomi di NTT.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KONTAK & MEDIA SOSIAL — Semua nomor, tautan & ikon asli!
+    ========================================================== -->
+    <section id="kontak" class="py-16 sm:py-20 bg-[var(--background)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Kolom Info Kontak -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#0D9488] mb-2">Mari Berkolaborasi</p>
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-[var(--foreground)] leading-tight">
+                Punya Ide Proyek atau Kebutuhan Konsultasi?
+              </h2>
+              <p class="text-sm sm:text-base text-[var(--muted-foreground)] mt-3 leading-relaxed">
+                Hubungi langsung melalui WhatsApp atau email, atau ikuti kanal edukasi dan karya terbaru saya di YouTube, TikTok, dan Facebook.
+              </p>
             </div>
 
-            <!-- Grid Kartu Proyek -->
-            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
-
-            <!-- State Kosong -->
-            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
-                <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
-                    <i data-lucide="search-x" class="w-8 h-8"></i>
+            <div class="space-y-3">
+              <!-- WhatsApp Asli -->
+              <a href="https://wa.me/6285172481940?text=Halo%20Pak%20Agung%2C%20saya%20tertarik%20untuk%20berdiskusi%20tentang%20portofolio%20dan%20kolaborasi."
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-between p-4 rounded-2xl bg-[#0D9488] text-white hover:bg-[#0F766E] transition-colors shadow-sm group">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-10 h-10 shrink-0 rounded-xl bg-white/15 flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.94 9.94 0 0 0-8.46 15.17L2 22l4.98-1.53A9.94 9.94 0 1 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.4.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.6 1.98 1.1.98 2.02 1.29 2.3 1.43.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-sm">WhatsApp Langsung</div>
+                    <div class="text-xs text-white/90 truncate">0851-7248-1940 &bull; Respon cepat</div>
+                  </div>
                 </div>
-                <h3 class="font-display font-bold text-navy text-lg mb-1">Proyek Tidak Ditemukan</h3>
-                <p class="text-sm text-slate-500 mb-5">Coba gunakan kata kunci lain atau pilih kategori &ldquo;Semua&rdquo;.</p>
-                <button id="reset-filter-btn" type="button" class="px-5 py-2.5 rounded-full bg-navy text-white text-sm font-semibold hover:bg-royal transition-colors">
-                    Tampilkan Semua Proyek
+                <svg class="w-5 h-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+
+              <!-- Email Asli -->
+              <a href="mailto:agungpitono64@gmail.com"
+                 class="flex items-center justify-between p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[#1E3A8A] transition-colors group">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-10 h-10 shrink-0 rounded-xl bg-[#1E3A8A] text-white flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-sm">Kirim Email</div>
+                    <div class="text-xs text-[var(--muted-foreground)] truncate">agungpitono64@gmail.com</div>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 shrink-0 text-[var(--muted-foreground)] group-hover:text-[#1E3A8A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+
+              <!-- YouTube Asli -->
+              <a href="https://www.youtube.com/@mudah_diingat"
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-between p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[#DC2626] transition-colors group">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-10 h-10 shrink-0 rounded-xl bg-[#DC2626] text-white flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8ZM9.6 15.6V8.4l6.24 3.6-6.24 3.6Z"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-sm">YouTube @mudah_diingat</div>
+                    <div class="text-xs text-[var(--muted-foreground)] truncate">Bedah aplikasi, kebijakan &amp; edukasi digital</div>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 shrink-0 text-[var(--muted-foreground)] group-hover:text-[#DC2626]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+
+              <!-- TikTok Asli -->
+              <a href="https://www.tiktok.com/@aakpito"
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-between p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[#0F172A] transition-colors group">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-10 h-10 shrink-0 rounded-xl bg-[#0F172A] text-white flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1Z"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-display font-bold text-sm">TikTok @aakpito</div>
+                    <div class="text-xs text-[var(--muted-foreground)] truncate">Konten singkat inovasi &amp; teknologi</div>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 shrink-0 text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+
+            <!-- Sosial Tambahan -->
+            <div class="pt-1">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-2.5">Kanal Lainnya</div>
+              <div class="flex flex-wrap gap-2.5">
+                <a href="https://www.facebook.com/agung.pitono.5" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[#1877F2] hover:text-[#1877F2] transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+                  Facebook
+                </a>
+                <a href="https://www.tiktok.com/@aakpito" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[#0F172A] transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1Z"/></svg>
+                  @aakpito
+                </a>
+                <a href="https://www.youtube.com/@mudah_diingat" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:border-[#DC2626] hover:text-[#DC2626] transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8ZM9.6 15.6V8.4l6.24 3.6-6.24 3.6Z"/></svg>
+                  @mudah_diingat
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Formulir Pesan → Langsung terhubung ke WhatsApp 0851-7248-1940 -->
+          <div class="lg:col-span-7">
+            <div class="bg-[var(--card)] p-6 sm:p-8 rounded-3xl border border-[var(--border)] shadow-sm">
+              <h3 class="font-display font-bold text-xl text-[var(--foreground)] mb-1.5">Kirim Pesan Cepat ke WhatsApp</h3>
+              <p class="text-sm text-[var(--muted-foreground)] mb-6">
+                Isi formulir di bawah ini. Saat dikirim, pesan otomatis disiapkan untuk langsung diteruskan ke WhatsApp <strong>0851-7248-1940</strong>.
+              </p>
+
+              <form id="contact-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="nama" class="block text-xs font-semibold text-[var(--foreground)] mb-1.5">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" required placeholder="Masukkan nama Anda"
+                           class="w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/40 focus:border-[#0D9488]" />
+                  </div>
+                  <div>
+                    <label for="instansi" class="block text-xs font-semibold text-[var(--foreground)] mb-1.5">Instansi / Organisasi</label>
+                    <input type="text" id="instansi" name="instansi" placeholder="Opsional (mis. Dinas / Kampus)"
+                           class="w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/40 focus:border-[#0D9488]" />
+                  </div>
+                </div>
+                <div>
+                  <label for="topik" class="block text-xs font-semibold text-[var(--foreground)] mb-1.5">Topik Kolaborasi</label>
+                  <select id="topik" name="topik"
+                          class="w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/40 focus:border-[#0D9488]">
+                    <option>Pengembangan Aplikasi Web &amp; Dasbor</option>
+                    <option>Presentasi Digital / Proyek Perubahan</option>
+                    <option>Konsultasi Kebijakan &amp; Regulasi</option>
+                    <option>Produksi Video / Pelatihan AI</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="pesan" class="block text-xs font-semibold text-[var(--foreground)] mb-1.5">Pesan / Kebutuhan</label>
+                  <textarea id="pesan" name="pesan" rows="4" required placeholder="Ceritakan singkat proyek atau pertanyaan Anda..."
+                            class="w-full px-4 py-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/40 focus:border-[#0D9488] resize-none"></textarea>
+                </div>
+                <button type="submit"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0D9488] transition-colors shadow-sm">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.94 9.94 0 0 0-8.46 15.17L2 22l4.98-1.53A9.94 9.94 0 1 0 12.04 2Zm5.8 14.13c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.4.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.6 1.98 1.1.98 2.02 1.29 2.3 1.43.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+                  Kirim via WhatsApp
                 </button>
-            </div>
-        </div>
-    </section>
+              </form>
 
-    <!-- ==========================================
-         BAGIAN KONTAK & CALL TO ACTION
-    =========================================== -->
-    <section id="kontak" class="py-20 bg-white border-t border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <div class="lg:col-span-5 space-y-6">
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-modernPurple/10 text-modernPurple text-xs font-bold uppercase tracking-wider">
-                        Mari Berkolaborasi
-                    </span>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy leading-tight">
-                        Punya Ide Proyek atau Kebutuhan Konsultasi?
-                    </h2>
-                    <p class="text-slate-600 leading-relaxed">
-                        Jangan ragu untuk menghubungi saya terkait pengembangan aplikasi web, dasbor data pemerintahan, analisis kebijakan publik, maupun presentasi strategis.
-                    </p>
-
-                    <div class="space-y-3 pt-2">
-                        <!-- EDIT DI SINI: Ganti 6281234567890 dengan nomor WhatsApp Anda -->
-                        <a href="https://wa.me/6281234567890?text=Halo%20Pak%20Agung,%20saya%20tertarik%20untuk%20berdiskusi%20tentang%20portofolio%20dan%20kolaborasi."
-                           target="_blank" rel="noopener noreferrer"
-                           class="flex items-center justify-between p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 hover:bg-emerald-600 hover:text-white transition-all group">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white group-hover:bg-white group-hover:text-emerald-600 flex items-center justify-center transition-colors">
-                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <div class="font-display font-bold text-sm">WhatsApp Langsung</div>
-                                    <div class="text-xs opacity-80">Respon cepat untuk diskusi proyek</div>
-                                </div>
-                            </div>
-                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
-                        </a>
-
-                        <!-- EDIT DI SINI: Ganti alamat email Anda -->
-                        <a href="mailto:agung.pitono@example.com"
-                           class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200 text-navy hover:bg-royal hover:text-white hover:border-royal transition-all group">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-10 h-10 rounded-xl bg-royal text-white group-hover:bg-white group-hover:text-royal flex items-center justify-center transition-colors">
-                                    <i data-lucide="mail" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <div class="font-display font-bold text-sm">Kirim Email</div>
-                                    <div class="text-xs opacity-80">agung.pitono@example.com</div>
-                                </div>
-                            </div>
-                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
-                        </a>
-
-                        <!-- EDIT DI SINI: Ganti URL profil LinkedIn Anda -->
-                        <a href="https://www.linkedin.com/"
-                           target="_blank" rel="noopener noreferrer"
-                           class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200 text-navy hover:bg-sky-700 hover:text-white hover:border-sky-700 transition-all group">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-10 h-10 rounded-xl bg-sky-700 text-white group-hover:bg-white group-hover:text-sky-700 flex items-center justify-center transition-colors">
-                                    <i data-lucide="linkedin" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <div class="font-display font-bold text-sm">LinkedIn</div>
-                                    <div class="text-xs opacity-80">Terhubung secara profesional</div>
-                                </div>
-                            </div>
-                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
-                        </a>
-                    </div>
-
-                    <div class="pt-4">
-                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Ikuti Media Sosial</div>
-                        <div class="flex flex-wrap gap-3">
-                            <a href="https://www.facebook.com/agung.pitono.5" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white text-xs font-semibold transition-all">
-                                <i data-lucide="facebook" class="w-4 h-4"></i> Facebook
-                            </a>
-                            <a href="https://www.tiktok.com/@agung.pitono2" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-900 hover:text-white text-xs font-semibold transition-all">
-                                <i data-lucide="music-2" class="w-4 h-4"></i> TikTok (@agung.pitono2)
-                            </a>
-                            <a href="https://www.youtube.com/@mudah_diingat" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-red-600 hover:text-white text-xs font-semibold transition-all">
-                                <i data-lucide="youtube" class="w-4 h-4"></i> YouTube (@mudah_diingat)
-                            </a>
-                        </div>
-                    </div>
+              <div id="form-success" class="hidden mt-5 p-4 rounded-2xl bg-[#0D9488]/10 border border-[#0D9488]/30 text-sm text-[var(--foreground)] flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#0D9488] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+                <div class="space-y-1.5">
+                  <div class="font-bold">Pesan siap dikirim, <span id="sender-name"></span>!</div>
+                  <p class="text-xs text-[var(--muted-foreground)]">Klik tautan di bawah jika WhatsApp tidak terbuka otomatis:</p>
+                  <a id="wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D9488] underline">
+                    Buka Chat WhatsApp 0851-7248-1940 &rarr;
+                  </a>
                 </div>
-
-                <!-- Formulir Pesan Sederhana -->
-                <div class="lg:col-span-7">
-                    <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
-                        <h3 class="font-display font-bold text-xl text-navy mb-2">Kirim Pesan Singkat</h3>
-                        <p class="text-sm text-slate-500 mb-6">Isi formulir di bawah ini dan pesan Anda akan langsung dicatat.</p>
-
-                        <form id="contact-form" class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="nama" class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
-                                    <input type="text" id="nama" required placeholder="Masukkan nama Anda"
-                                           class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all">
-                                </div>
-                                <div>
-                                    <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Email</label>
-                                    <input type="email" id="email" required placeholder="nama@email.com"
-                                           class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all">
-                                </div>
-                            </div>
-                            <div>
-                                <label for="pesan" class="block text-xs font-semibold text-slate-700 mb-1.5">Pesan / Kebutuhan</label>
-                                <textarea id="pesan" rows="4" required placeholder="Ceritakan singkat proyek atau pertanyaan Anda..."
-                                          class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-tosca/40 focus:border-tosca transition-all resize-none"></textarea>
-                            </div>
-                            <button type="submit"
-                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-navy via-royal to-modernPurple text-white font-semibold text-sm shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
-                                <i data-lucide="send" class="w-4 h-4"></i>
-                                Kirim Pesan Sekarang
-                            </button>
-                        </form>
-
-                        <div id="form-success" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
-                            <div>
-                                <div class="font-bold">Pesan berhasil tercatat!</div>
-                                <div class="text-xs mt-0.5 opacity-90">Terima kasih, <span id="sender-name" class="font-semibold"></span>. Anda juga dapat langsung terhubung melalui tombol WhatsApp atau Email di samping.</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- ==========================================
-         FOOTER
-    =========================================== -->
-    <footer class="bg-navy text-slate-400 py-8 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-            <div>&copy; <span id="year"></span> <span class="text-white font-semibold">Ir. R. Agung Eko Pitono, MT</span>. Hak Cipta Dilindungi.</div>
-            <div class="flex items-center gap-1.5">
-                <span>Dibangun dengan semangat inovasi digital untuk</span>
-                <span class="text-amber-400 font-semibold">Indonesia</span>
-            </div>
+  <!-- =========================================================
+       FOOTER — Rapi di desktop & mobile
+  ========================================================== -->
+  <footer class="bg-[#0F172A] text-slate-300 py-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs sm:text-sm">
+      <div>&copy; <span id="year">2026</span> <span class="text-white font-semibold">Ir. R. Agung Eko Pitono, MT</span>. Hak Cipta Dilindungi.</div>
+      <div>Dibangun dengan semangat inovasi digital untuk <span class="text-amber-400 font-semibold">Indonesia</span></div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL DETAIL PROYEK
+  ========================================================== -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop bg-black/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel w-full max-w-lg rounded-3xl bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden">
+      <div id="modal-cover" class="relative h-44 p-5 flex flex-col justify-between text-white cover-pattern">
+        <div class="flex items-start justify-between gap-3">
+          <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm"></span>
+          <button id="modal-close" type="button" aria-label="Tutup detail" class="p-1.5 rounded-full bg-black/25 hover:bg-black/40 text-white transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
-    </footer>
+        <div id="modal-code" class="font-display font-extrabold text-2xl tracking-tight opacity-95"></div>
+      </div>
 
-    <!-- ==========================================
-         JAVASCRIPT UTAMA
-    =========================================== -->
-    <script>
-        function safeCreateIcons() {
-            if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                window.lucide.createIcons();
-            }
+      <div class="p-6 space-y-4">
+        <div>
+          <h3 id="modal-title" class="font-display font-extrabold text-xl text-[var(--foreground)] leading-snug"></h3>
+          <p id="modal-description" class="text-sm text-[var(--muted-foreground)] leading-relaxed mt-2.5"></p>
+        </div>
+        <div id="modal-note" class="hidden text-xs px-3.5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[var(--foreground)]"></div>
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-[var(--border)]">
+          <button id="modal-cancel" type="button" class="px-4 py-2.5 rounded-full border border-[var(--border)] text-sm font-medium text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">
+            Tutup
+          </button>
+          <a id="modal-action" href="#" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0D9488] transition-colors">
+            <span id="modal-action-text">Buka Proyek</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DATA 26 PROYEK + INTERAKSI
+  ========================================================== -->
+  <script>
+    const BASE_URL = "https://portofolio-agung-six.vercel.app/";
+
+    const projects = [
+      // === A. Aplikasi Web & Dasbor Interaktif (12) ===
+      {
+        title: "Portal Koleksi NotebookLM: RAD PTPM 2026–2030 NTT",
+        image: "images/rad_ptpm.jpg",
+        code: "RAD PTPM • AI",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        badge: "BARU",
+        description: "Portal hub navigasi interaktif yang menghimpun 5 modul NotebookLM RAD PTPM 2026–2030 NTT: Masterplan 9 Kab/Kota, Dasbor Eksekutif, Simulator Pembiayaan, Navigator Hexahelix, dan Sistem Peringatan Dini One Health.",
+        link: "portal_koleksi_notebooklm.html",
+        actionText: "Buka Portal",
+        coverBg: "linear-gradient(135deg, #0F766E 0%, #0F172A 100%)"
+      },
+      {
+        title: "LENTERA SIMATA v2",
+        image: "images/lentera_simata.jpg",
+        code: "SIMATA v2",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        badge: "BARU",
+        description: "Aplikasi web berbasis AI terbaru yang dikembangkan di Google AI Studio untuk mendukung layanan dan inovasi digital secara interaktif.",
+        link: "https://lentera-simata-v2-2-1.ai.studio",
+        actionText: "Buka Aplikasi",
+        coverBg: "linear-gradient(135deg, #1E3A8A 0%, #0D9488 100%)"
+      },
+      {
+        title: "Chatbot RPJMD NTT 2025–2029",
+        image: "images/chatbot_rpjmd.jpg",
+        code: "CHATBOT AI",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        badge: "Unggulan",
+        description: "Aplikasi chatbot AI interaktif untuk menjawab pertanyaan seputar dokumen Rencana Pembangunan Jangka Menengah Daerah Provinsi NTT 2025–2029.",
+        link: "https://chatbot-rpjmd-ntt-2025-2029.vercel.app/",
+        actionText: "Buka Aplikasi",
+        coverBg: "linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%)"
+      },
+      {
+        title: "Kritik & Masukan OVOP",
+        image: "images/kritik_ovop.jpg",
+        code: "OVOP NTT",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        badge: "BARU",
+        description: "Platform web interaktif untuk menghimpun kritik, saran, dan masukan masyarakat dalam pengembangan program One Village One Product (OVOP).",
+        link: "https://kritik-ovop.vercel.app/",
+        actionText: "Buka Aplikasi",
+        coverBg: "linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)"
+      },
+      {
+        title: "AI Document Assistant",
+        image: "images/ai_doc.jpg",
+        code: "DOC AI • PDF",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        description: "Asisten dokumen berbasis AI yang memungkinkan pengguna mengunggah file PDF dan mengajukan pertanyaan terkait isi dokumen secara instan.",
+        link: "https://asisten-dokumen-aman-w9fl.vercel.app/",
+        actionText: "Buka Aplikasi",
+        coverBg: "linear-gradient(135deg, #1E3A8A 0%, #312E81 100%)"
+      },
+      {
+        title: "Dasbor Rencana Aksi Daerah (RAD) NTT",
+        image: "images/dasbor_rad.jpg",
+        code: "DASBOR RAD",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        description: "Dasbor interaktif untuk pemantauan Rencana Aksi Daerah Provinsi NTT yang menampilkan data dan metrik kinerja program strategis secara visual.",
+        link: "https://dasborradntt.vercel.app/",
+        actionText: "Lihat Dasbor",
+        coverBg: "linear-gradient(135deg, #0D9488 0%, #065F46 100%)"
+      },
+      {
+        title: "Dasbor Data Dukcapil",
+        image: "images/dukcapil.jpg",
+        code: "DUKCAPIL",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        description: "Dasbor visualisasi statistik kependudukan Dinas Kependudukan dan Pencatatan Sipil, seperti progres perekaman KTP-el dan kepemilikan akta.",
+        link: "https://dasbordukcapil.vercel.app/",
+        actionText: "Lihat Dasbor",
+        coverBg: "linear-gradient(135deg, #0369A1 0%, #0F172A 100%)"
+      },
+      {
+        title: "Analisis Komparatif Regulasi RUMIJA",
+        image: "images/rumija.jpg",
+        code: "RUMIJA",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        description: "Situs analitik yang membandingkan Peraturan Daerah terkait Ruang Milik Jalan (RUMIJA) di Surabaya, Denpasar, dan Kabupaten Badung.",
+        link: "https://analisis-rumija.vercel.app/",
+        actionText: "Buka Situs",
+        coverBg: "linear-gradient(135deg, #1E293B 0%, #B45309 100%)"
+      },
+      {
+        title: "Dokumen Digital RPJMD NTT 2025–2029",
+        image: "images/dok_rpjmd.jpg",
+        code: "RPJMD NTT",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        description: "Penyajian dokumen Rencana Pembangunan Jangka Menengah Daerah Provinsi NTT 2025–2029 dalam format web digital yang interaktif dan mudah dijelajahi.",
+        link: "https://rpjmdntt-2025-2029.vercel.app/",
+        actionText: "Buka Dokumen",
+        coverBg: "linear-gradient(135deg, #1E3A8A 0%, #0F766E 100%)"
+      },
+      {
+        title: "Simulasi Penilaian LGD",
+        image: "images/lgd.jpg",
+        code: "SIMULASI LGD",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        description: "Aplikasi web interaktif untuk simulasi penilaian Leaderless Group Discussion (LGD) sebagai alat bantu asesmen dan seleksi kompetensi.",
+        link: "https://simulasi-penilaian-lgd.vercel.app/",
+        actionText: "Coba Simulasi",
+        coverBg: "linear-gradient(135deg, #334155 0%, #1E3A8A 100%)"
+      },
+      {
+        title: "Visualisasi Flowchart Proses PUPR",
+        image: "images/flowchart_pupr.jpg",
+        code: "FLOWCHART PUPR",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        description: "Halaman web interaktif yang memvisualisasikan diagram alir (flowchart) proses dan alur kerja teknis di lingkungan PUPR.",
+        link: "https://flowchartpupr.vercel.app/",
+        actionText: "Lihat Flowchart",
+        coverBg: "linear-gradient(135deg, #0D9488 0%, #1E3A8A 100%)"
+      },
+      {
+        title: "Aplikasi Calon Sekda SBD",
+        image: "images/sekda_sbd.jpg",
+        code: "SEKDA SBD",
+        category: "web",
+        categoryLabel: "Web & Dasbor",
+        description: "Halaman web interaktif visi dan misi strategis calon Sekretaris Daerah Kabupaten Sumba Barat Daya untuk mewujudkan Generasi Emas.",
+        link: "https://calon-sekda-sbd.vercel.app/",
+        actionText: "Buka Aplikasi",
+        coverBg: "linear-gradient(135deg, #0F172A 0%, #334155 100%)"
+      },
+
+      // === B. Presentasi Digital & Proyek Perubahan (8) ===
+      {
+        title: "GEBER-NTT: Kemandirian Fiskal Infrastruktur",
+        image: "images/geber_ntt.jpg",
+        code: "GEBER-NTT",
+        category: "presentasi",
+        categoryLabel: "Presentasi Digital",
+        description: "Proyek perubahan untuk mengatasi infrastruktur jalan di NTT melalui regulasi pemanfaatan Daerah Milik Jalan (DAMIJA) dan digitalisasi aset berbasis GIS.",
+        link: "https://pupr-beige.vercel.app/",
+        actionText: "Lihat Presentasi",
+        coverBg: "linear-gradient(135deg, #1E3A8A 0%, #B45309 100%)"
+      },
+      {
+        title: "KEUDA KEREN: Transformasi Keuangan Daerah NTT",
+        code: "KEUDA KEREN",
+        category: "presentasi",
+        categoryLabel: "Presentasi Digital",
+        description: "Inisiatif transformasi pengelolaan keuangan daerah dari fokus penyerapan anggaran menjadi penciptaan nilai (value for money) dan transparansi.",
+        link: "https://keuda.vercel.app/",
+        actionText: "Lihat Presentasi",
+        coverBg: "linear-gradient(135deg, #0D9488 0%, #0F172A 100%)"
+      },
+      {
+        title: "DUKCAPIL MENJANGKAU: Inovasi Layanan Adminduk",
+        code: "JEMPUT BOLA+",
+        category: "presentasi",
+        categoryLabel: "Presentasi Digital",
+        description: "Strategi mengatasi tantangan geografis NTT melalui layanan bergerak 'Jemput Bola Plus' dan kolaborasi pentahelix layanan administrasi kependudukan.",
+        link: "https://dukcapil-omega.vercel.app/",
+        actionText: "Lihat Presentasi",
+        coverBg: "linear-gradient(135deg, #0284C7 0%, #1E3A8A 100%)"
+      },
+      {
+        title: "Panduan Optimalisasi Aset Daerah (DAMIJA)",
+        code: "DAMIJA NTT",
+        category: "presentasi",
+        categoryLabel: "Presentasi Digital",
+        description: "Presentasi interaktif sebagai panduan strategis optimalisasi pemanfaatan aset Daerah Milik Jalan (DAMIJA) di Provinsi NTT.",
+        link: "https://pergubdamija.vercel.app/",
+        actionText: "Lihat Presentasi",
+        coverBg: "linear-gradient(135deg, #0F172A 0%, #0D9488 100%)"
+      },
+      {
+        title: "Proyek 'Optimalisasi Aset' (Drimianto)",
+        code: "PAD & ASET",
+        category: "presentasi",
+        categoryLabel: "Presentasi Digital",
+        description: "Presentasi proyek perubahan untuk meningkatkan Pendapatan Asli Daerah (PAD) melalui tata kelola dan pemanfaatan aset daerah secara optimal.",
+        link: "https://presentasi-drimianto.vercel.app/",
+        actionText: "Lihat Presentasi",
+        coverBg: "linear-gradient(135deg, #334155 0%, #0F766E 100%)"
+      },
+      {
+        title: "GERMASTA: Konservasi Mata Air NTT",
+        code: "GERMASTA",
+        category: "presentasi",
+        categoryLabel: "Presentasi Digital",
+        description: "Gerakan Masyarakat Sadar Mata Air untuk mengatasi kondisi kritis 209 mata air di Provinsi NTT melalui kolaborasi pentahelix.",
+        link: "https://presentasi-konservasi-air.vercel.app/",
+        actionText: "Lihat Presentasi",
+        coverBg: "linear-gradient(135deg, #059669 0%, #0F766E 100%)"
+      },
+      {
+        title: "SIMBINA: Jasa Konstruksi NTT",
+        code: "SIMBINA",
+        category: "presentasi",
+        categoryLabel: "Presentasi Digital",
+        description: "Sistem Informasi Manajemen Pembinaan Jasa Konstruksi guna meningkatkan efektivitas pembinaan dan pengawasan konstruksi di Provinsi NTT.",
+        link: "https://presentasi-simbina.vercel.app/",
+        actionText: "Lihat Presentasi",
+        coverBg: "linear-gradient(135deg, #D97706 0%, #1E3A8A 100%)"
+      },
+      {
+        title: "Strategi Konservasi Air Tanah Kab. Kupang",
+        code: "AIR TANAH",
+        category: "presentasi",
+        categoryLabel: "Presentasi Digital",
+        description: "Presentasi strategis mengenai konservasi air tanah di kawasan permukiman dan lahan kering Kabupaten Kupang oleh Dinas Lingkungan Hidup.",
+        link: "https://presentasi-konservasi-air-versi-2.vercel.app/",
+        actionText: "Lihat Presentasi",
+        coverBg: "linear-gradient(135deg, #0D9488 0%, #0369A1 100%)"
+      },
+
+      // === C. Produksi Video & Konten Digital (3) ===
+      {
+        title: "Inovasi Kebijakan Publik & Solusi Digital (@mudah_diingat)",
+        image: "images/youtube_channel.jpg",
+        code: "YOUTUBE",
+        category: "video",
+        categoryLabel: "Produksi Video",
+        badge: "BARU",
+        description: "Konten video terbaru dari kanal YouTube @mudah_diingat yang membahas inovasi, kebijakan publik, dan solusi digital secara visual dan mudah dipahami.",
+        link: "https://youtu.be/l_4cUmWIMIw?si=bK3iD-PQnTSP5dPv",
+        actionText: "Tonton Video",
+        coverBg: "linear-gradient(135deg, #DC2626 0%, #7F1D1D 100%)"
+      },
+      {
+        title: "Strategi Baru PAD NTT: Komisi IV DPRD Sepakati Ranperda RUED & Utilitas",
+        image: "images/video_dprd.jpg",
+        code: "LIPUTAN DPRD",
+        category: "video",
+        categoryLabel: "Produksi Video",
+        badge: "Video",
+        description: "Liputan rapat penting Komisi IV DPRD Provinsi NTT bersama mitra kerja (Biro Hukum, Dinas PUPR, ESDM, Perhubungan, Bapperida) membahas Ranperda Usul Prakarsa Propemperda 2026.",
+        link: "https://youtu.be/9my0kQZeKMg",
+        actionText: "Tonton Video",
+        coverBg: "linear-gradient(135deg, #B91C1C 0%, #0F172A 100%)"
+      },
+      {
+        title: "Bedah Ekonomi NTT: Dari \"Ember Bocor\" Menjadi Raksasa Timur Indonesia",
+        image: "images/video_ekonomi_ntt.jpg",
+        code: "EKONOMI NTT",
+        category: "video",
+        categoryLabel: "Produksi Video",
+        badge: "Video",
+        description: "Mengulas tuntas fenomena 'ember bocor' ekonomi NTT—mengapa daerah kaya komoditas justru mengalami arus keluar nilai tambah (jual murah, beli mahal)—serta strategi transformasi menuju kekuatan ekonomi Timur Indonesia.",
+        link: "https://www.youtube.com/watch?v=HM3buFYYd8M",
+        actionText: "Tonton Video",
+        coverBg: "linear-gradient(135deg, #991B1B 0%, #C2410C 100%)"
+      },
+      {
+        title: "GERHANA MATAHARI HIBRIDA - Peristiwa Langka dalam 100 Tahun Sekali",
+        image: "images/video_gerhana.jpg",
+        code: "GERHANA HIBRIDA",
+        category: "video",
+        categoryLabel: "Produksi Video",
+        badge: "Video",
+        description: "Dokumentasi visual fenomena alam langka Gerhana Matahari Hibrida—peristiwa astronomi istimewa yang hanya terjadi sekitar 100 tahun sekali.",
+        link: "https://www.youtube.com/watch?v=R5_KIH4seIA",
+        actionText: "Tonton Video",
+        coverBg: "linear-gradient(135deg, #1E293B 0%, #D97706 100%)"
+      },
+      {
+        title: "NTT Diam-Diam Jadi Gerbang Perdagangan Indonesia Timur? Ini Data Aslinya!",
+        image: "images/video_perdagangan_ntt.jpg",
+        code: "PERDAGANGAN NTT",
+        category: "video",
+        categoryLabel: "Produksi Video",
+        badge: "BARU",
+        description: "Mengungkap data asli ekspor-impor Nusa Tenggara Timur—mengapa ekspor melonjak hingga 119% sementara impor turun drastis, dan peluang NTT sebagai gerbang perdagangan Indonesia Timur.",
+        link: "https://www.youtube.com/watch?v=X5K9m0J2OBc",
+        actionText: "Tonton Video",
+        coverBg: "linear-gradient(135deg, #0F172A 0%, #15803D 100%)"
+      },
+      {
+        title: "NTT: Tambang Emas Energi Surya? Ini Peluang Triliun Rupiah Menjelang 2026!",
+        image: "images/video_energi_surya.jpg",
+        code: "ENERGI SURYA NTT",
+        category: "video",
+        categoryLabel: "Produksi Video",
+        badge: "BARU",
+        description: "Mengulas potensi raksasa 360 GW energi surya di Nusa Tenggara Timur sebagai 'tambang emas' energi terbarukan bernilai triliun rupiah serta peluang strategis investasinya menjelang 2026.",
+        link: "https://www.youtube.com/watch?v=vZMZQ_Ferr0&t=32s",
+        actionText: "Tonton Video",
+        coverBg: "linear-gradient(135deg, #B45309 0%, #0F172A 100%)"
+      },
+      {
+        title: "NTT Nekat Targetkan 2,8 Triliun! - Strategi Genius atau Sekadar Mimpi?",
+        image: "images/video_target_pad.jpg",
+        code: "TARGET PAD NTT",
+        category: "video",
+        categoryLabel: "Produksi Video",
+        badge: "BARU",
+        description: "Bedah kritis target ambisius Pendapatan Asli Daerah (PAD) NTT sebesar Rp2,8 triliun: apakah didukung strategi fiskal yang realistis dan terukur, atau sekadar mimpi di atas kertas?",
+        link: "https://www.youtube.com/watch?v=bL53571uCmg",
+        actionText: "Tonton Video",
+        coverBg: "linear-gradient(135deg, #7F1D1D 0%, #B45309 100%)"
+      },
+
+      // === D. Analisis & Riset (3) ===
+      {
+        title: "Panduan Vibe Coding",
+        code: "NOTEBOOKLM",
+        category: "riset",
+        categoryLabel: "Analisis & Riset",
+        badge: "BARU",
+        description: "Panduan praktis membangun aplikasi web atau platform digital modern dengan bantuan AI tanpa harus menghafal sintaks pemrograman dari nol.",
+        link: "https://notebooklm.link.google/Lrhyfd0tkrtc",
+        actionText: "Buka Panduan",
+        coverBg: "linear-gradient(135deg, #1E3A8A 0%, #0F172A 100%)"
+      },
+      {
+        title: "Analisis Komparatif Perda Pemanfaatan RUMIJA",
+        code: "KAJIAN PDF",
+        category: "riset",
+        categoryLabel: "Analisis & Riset",
+        badge: "PDF",
+        description: "Dokumen kajian komparatif Peraturan Daerah tentang pemanfaatan Ruang Milik Jalan (RUMIJA) lintas daerah sebagai referensi kebijakan.",
+        link: BASE_URL + "Analisis%20Komparatif%20Perda%20Pemanfaatan%20Rumija.pdf",
+        actionText: "Buka PDF",
+        note: "Catatan: Di situs lama file PDF ini mengembalikan error 404. Pastikan file sudah diunggah ke folder root/public Vercel Anda.",
+        coverBg: "linear-gradient(135deg, #334155 0%, #0F172A 100%)"
+      },
+      {
+        title: "Kajian Pemanfaatan Daerah Milik Jalan oleh Swasta",
+        code: "KAJIAN PDF",
+        category: "riset",
+        categoryLabel: "Analisis & Riset",
+        badge: "PDF",
+        description: "Telaah mendalam mengenai peluang, skema kemitraan, dan regulasi pemanfaatan Daerah Milik Jalan (DAMIJA) oleh pihak swasta untuk infrastruktur publik.",
+        link: BASE_URL + "Pemanfaatan%20Daerah%20Milik%20Jalan%20Swasta.pdf",
+        actionText: "Buka PDF",
+        note: "Catatan: Di situs lama file PDF ini mengembalikan error 404. Pastikan file sudah diunggah ke folder root/public Vercel Anda.",
+        coverBg: "linear-gradient(135deg, #9A3412 0%, #0F172A 100%)"
+      }
+    ];
+
+    function getBadgeClass(badge) {
+      if (badge === 'BARU') return 'bg-[#C2410C] text-white';
+      if (badge === 'Unggulan') return 'bg-[#0D9488] text-white';
+      return 'bg-white/95 text-[#0F172A]';
+    }
+
+    function getTagStyle(cat) {
+      switch (cat) {
+        case 'web': return 'bg-[#1E3A8A]/10 text-[#1E3A8A]';
+        case 'presentasi': return 'bg-[#0D9488]/10 text-[#0D9488]';
+        case 'video': return 'bg-[#DC2626]/10 text-[#DC2626]';
+        case 'riset': return 'bg-[#C2410C]/10 text-[#C2410C]';
+        default: return 'bg-[var(--content)] text-[var(--foreground)]';
+      }
+    }
+
+    function getCategoryGlyph(cat) {
+      switch (cat) {
+        case 'web':
+          return `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>`;
+        case 'presentasi':
+          return `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>`;
+        case 'video':
+          return `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+        case 'riset':
+          return `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+        default:
+          return '';
+      }
+    }
+
+    
+    const customVectorArt = {
+      "KEUDA KEREN": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <defs><linearGradient id="gKeuda" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.35"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0"/></linearGradient></defs>
+        <circle cx="315" cy="95" r="78" fill="url(#gKeuda)"/>
+        <rect x="235" y="42" width="128" height="92" rx="12" fill="white" fill-opacity="0.08" stroke="white" stroke-opacity="0.22"/>
+        <rect x="255" y="96" width="16" height="24" rx="3" fill="#2DD4BF" fill-opacity="0.75"/>
+        <rect x="280" y="78" width="16" height="42" rx="3" fill="#5EEAD4" fill-opacity="0.8"/>
+        <rect x="305" y="64" width="16" height="56" rx="3" fill="#FCD34D" fill-opacity="0.85"/>
+        <rect x="330" y="54" width="16" height="66" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+        <path d="M255 82 L288 64 L313 52 L344 38" stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="344" cy="38" r="4" fill="#FCD34D"/>
+        <path d="M214 58 L226 52 L238 58 V74 C238 84 226 90 226 90 C226 90 214 84 214 74 Z" fill="#2DD4BF" fill-opacity="0.3" stroke="white" stroke-opacity="0.65" stroke-width="1.5"/>
+        <path d="M221 71 L225 75 L232 66" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      "JEMPUT BOLA+": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <path d="M205 128 Q245 86 285 112 T375 88" stroke="#7DD3FC" stroke-width="2.5" stroke-dasharray="6 5" stroke-opacity="0.65"/>
+        <ellipse cx="265" cy="128" rx="46" ry="12" fill="white" fill-opacity="0.1"/>
+        <rect x="242" y="76" width="68" height="36" rx="8" fill="white" fill-opacity="0.18" stroke="white" stroke-opacity="0.45" stroke-width="1.5"/>
+        <path d="M310 86 H328 L338 98 V112 H310 Z" fill="#38BDF8" fill-opacity="0.45" stroke="white" stroke-opacity="0.45" stroke-width="1.5"/>
+        <circle cx="260" cy="114" r="8" fill="#0F172A" stroke="#7DD3FC" stroke-width="2"/>
+        <circle cx="322" cy="114" r="8" fill="#0F172A" stroke="#7DD3FC" stroke-width="2"/>
+        <rect x="253" y="85" width="20" height="16" rx="3" fill="white" fill-opacity="0.6"/>
+        <circle cx="292" cy="60" r="14" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="1.5"/>
+        <circle cx="292" cy="60" r="24" stroke="#7DD3FC" stroke-opacity="0.3" stroke-width="1.5"/>
+        <circle cx="292" cy="60" r="5" fill="#FCD34D"/>
+      </svg>`,
+      "DAMIJA NTT": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <polygon points="195,148 310,66 392,66 330,148" fill="white" fill-opacity="0.1" stroke="white" stroke-opacity="0.22"/>
+        <line x1="262" y1="148" x2="352" y2="66" stroke="#FCD34D" stroke-width="2.5" stroke-dasharray="10 8" stroke-opacity="0.8"/>
+        <rect x="215" y="138" width="128" height="14" rx="4" fill="#0D9488" fill-opacity="0.38" stroke="#5EEAD4" stroke-opacity="0.6"/>
+        <circle cx="235" cy="145" r="3.5" fill="#FCD34D"/>
+        <circle cx="255" cy="145" r="3.5" fill="#5EEAD4"/>
+        <circle cx="275" cy="145" r="3.5" fill="#38BDF8"/>
+        <path d="M268 48 V116 M328 38 V92" stroke="white" stroke-opacity="0.45" stroke-width="2"/>
+        <circle cx="268" cy="46" r="5" fill="#FCD34D"/>
+        <circle cx="328" cy="36" r="5" fill="#5EEAD4"/>
+        <path d="M268 46 L328 36" stroke="#5EEAD4" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 4"/>
+      </svg>`,
+      "PAD & ASET": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <polygon points="215,134 295,102 375,134 295,162" fill="white" fill-opacity="0.08" stroke="white" stroke-opacity="0.2"/>
+        <rect x="248" y="64" width="32" height="58" rx="4" fill="#2DD4BF" fill-opacity="0.3" stroke="white" stroke-opacity="0.45"/>
+        <rect x="288" y="40" width="38" height="82" rx="4" fill="#0D9488" fill-opacity="0.45" stroke="white" stroke-opacity="0.55"/>
+        <rect x="334" y="76" width="28" height="46" rx="4" fill="#FCD34D" fill-opacity="0.35" stroke="white" stroke-opacity="0.45"/>
+        <path d="M236 96 L282 68 L314 78 L360 36" stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round"/>
+        <polygon points="360,36 349,38 357,46" fill="#FCD34D"/>
+      </svg>`,
+      "GERMASTA": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <path d="M180 132 Q245 72 308 118 T400 96 V180 H180 Z" fill="#065F46" fill-opacity="0.55"/>
+        <path d="M210 144 Q275 88 338 126 T400 112 V180 H210 Z" fill="#10B981" fill-opacity="0.4"/>
+        <ellipse cx="305" cy="128" rx="52" ry="18" fill="#5EEAD4" fill-opacity="0.35" stroke="#99F6E4" stroke-opacity="0.7" stroke-width="1.5"/>
+        <path d="M305 40 C305 40 326 68 326 83 A21 21 0 1 1 284 83 C284 68 305 40 305 40 Z" fill="#99F6E4" fill-opacity="0.45" stroke="white" stroke-opacity="0.8" stroke-width="1.5"/>
+        <circle cx="298" cy="76" r="4" fill="white" fill-opacity="0.75"/>
+      </svg>`,
+      "SIMBINA": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <path d="M258 148 V38 H356" stroke="#FCD34D" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M258 58 L288 38 M258 84 L298 38 M258 112 L274 84" stroke="white" stroke-opacity="0.45" stroke-width="1.5"/>
+        <line x1="336" y1="38" x2="336" y2="84" stroke="#FCD34D" stroke-width="2"/>
+        <rect x="318" y="84" width="36" height="22" rx="4" fill="white" fill-opacity="0.22" stroke="white" stroke-opacity="0.6"/>
+        <rect x="218" y="116" width="142" height="32" rx="6" fill="white" fill-opacity="0.1" stroke="white" stroke-opacity="0.25"/>
+        <path d="M234 132 H344" stroke="#FCD34D" stroke-width="2" stroke-dasharray="6 5"/>
+      </svg>`,
+      "AIR TANAH": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <path d="M200 76 Q290 62 390 76 V100 H200 Z" fill="#B45309" fill-opacity="0.32"/>
+        <path d="M200 100 Q290 92 390 100 V126 H200 Z" fill="#0369A1" fill-opacity="0.4"/>
+        <path d="M200 126 Q290 116 390 126 V168 H200 Z" fill="#38BDF8" fill-opacity="0.45"/>
+        <path d="M255 34 V120 M295 28 V124 M335 38 V118" stroke="#7DD3FC" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="255" cy="134" r="5" fill="#E0F2FE"/>
+        <circle cx="295" cy="138" r="7" fill="#E0F2FE" fill-opacity="0.85"/>
+        <circle cx="335" cy="134" r="5" fill="#E0F2FE"/>
+        <circle cx="295" cy="54" r="14" fill="#10B981" fill-opacity="0.55" stroke="white" stroke-opacity="0.4"/>
+      </svg>`,
+      "YOUTUBE": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <rect x="232" y="42" width="136" height="92" rx="18" fill="white" fill-opacity="0.14" stroke="white" stroke-opacity="0.4" stroke-width="2"/>
+        <circle cx="300" cy="88" r="26" fill="white" fill-opacity="0.92"/>
+        <polygon points="293,75 316,88 293,101" fill="#DC2626"/>
+        <path d="M210 62 V114 M220 74 V102 M380 74 V102 M390 62 V114" stroke="white" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      "LIPUTAN DPRD": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <path d="M225 130 H375" stroke="white" stroke-opacity="0.35" stroke-width="3"/>
+        <path d="M242 130 V82 M272 130 V82 M328 130 V82 M358 130 V82" stroke="white" stroke-opacity="0.4" stroke-width="6"/>
+        <polygon points="228,82 300,40 372,82" fill="white" fill-opacity="0.16" stroke="white" stroke-opacity="0.5" stroke-width="1.5"/>
+        <circle cx="300" cy="100" r="18" fill="#FCD34D" fill-opacity="0.88"/>
+        <polygon points="295,91 310,100 295,109" fill="#7F1D1D"/>
+      </svg>`,
+      "KMP DESA": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <circle cx="300" cy="90" r="50" stroke="#FCD34D" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="300" cy="40" r="8" fill="#FCD34D"/><circle cx="348" cy="70" r="8" fill="white" fill-opacity="0.85"/>
+        <circle cx="338" cy="126" r="8" fill="#5EEAD4"/><circle cx="262" cy="126" r="8" fill="#FCD34D"/>
+        <circle cx="252" cy="70" r="8" fill="white" fill-opacity="0.85"/>
+        <circle cx="300" cy="90" r="22" fill="white" fill-opacity="0.9"/>
+        <polygon points="294,79 314,90 294,101" fill="#B91C1C"/>
+      </svg>`,
+      "NOTEBOOKLM": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <rect x="228" y="42" width="138" height="92" rx="12" fill="white" fill-opacity="0.1" stroke="white" stroke-opacity="0.35" stroke-width="1.5"/>
+        <path d="M262 72 L248 88 L262 104 M332 72 L346 88 L332 104 M304 66 L290 110" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="366" cy="42" r="9" fill="#FCD34D"/>
+        <path d="M366 26 V31 M366 53 V58 M350 42 H355 M377 42 H382" stroke="#FCD34D" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      "KAJIAN PDF": `<svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <rect x="248" y="34" width="96" height="114" rx="10" fill="white" fill-opacity="0.08" stroke="white" stroke-opacity="0.25" transform="rotate(-6 296 91)"/>
+        <rect x="260" y="30" width="96" height="114" rx="10" fill="white" fill-opacity="0.16" stroke="white" stroke-opacity="0.5" stroke-width="1.5"/>
+        <rect x="276" y="50" width="44" height="8" rx="4" fill="#FCD34D" fill-opacity="0.85"/>
+        <line x1="276" y1="74" x2="340" y2="74" stroke="white" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="276" y1="90" x2="332" y2="90" stroke="white" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="276" y1="106" x2="320" y2="106" stroke="white" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="342" cy="126" r="14" fill="#0D9488" fill-opacity="0.7" stroke="white" stroke-opacity="0.8"/>
+        <path d="M336 126 L340 130 L349 121" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`
+    };
+
+    function getCoverWatermark(cat, code) {
+      if (cat === 'web') {
+        return `<svg class="absolute -right-4 -bottom-4 w-28 h-28 text-white/10" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="20" width="80" height="60" rx="8"/><line x1="10" y1="36" x2="90" y2="36"/><path d="M26 68 L42 52 L56 62 L76 44"/></svg>`;
+      }
+      if (cat === 'presentasi') {
+        return `<svg class="absolute -right-4 -bottom-4 w-28 h-28 text-white/10" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="18" width="72" height="50" rx="6"/><line x1="50" y1="68" x2="50" y2="84"/><line x1="34" y1="84" x2="66" y2="84"/><circle cx="38" cy="43" r="10"/><line x1="56" y1="38" x2="74" y2="38"/><line x1="56" y1="48" x2="70" y2="48"/></svg>`;
+      }
+      if (cat === 'video') {
+        return `<svg class="absolute -right-3 -bottom-3 w-28 h-28 text-white/10" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="42,33 70,50 42,67"/></svg>`;
+      }
+      return `<svg class="absolute -right-3 -bottom-3 w-28 h-28 text-white/10" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 14 H62 L76 28 V86 H26 Z"/><line x1="36" y1="42" x2="66" y2="42"/><line x1="36" y1="54" x2="66" y2="54"/><line x1="36" y1="66" x2="54" y2="66"/></svg>`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const grid = document.getElementById('projects-grid');
+      const emptyState = document.getElementById('empty-state');
+      const projectCount = document.getElementById('project-count');
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const resetFilterBtn = document.getElementById('reset-filter-btn');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      // Modal elements
+      const modal = document.getElementById('project-modal');
+      const modalCover = document.getElementById('modal-cover');
+      const modalCat = document.getElementById('modal-category');
+      const modalCode = document.getElementById('modal-code');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDesc = document.getElementById('modal-description');
+      const modalNote = document.getElementById('modal-note');
+      const modalAction = document.getElementById('modal-action');
+      const modalActionText = document.getElementById('modal-action-text');
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileBtn.addEventListener('click', () => {
+        setMobileMenu(mobileMenu.classList.contains('hidden'));
+      });
+
+      document.querySelectorAll('a.nav-link[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const id = link.getAttribute('href').slice(1);
+          const target = document.getElementById(id);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setMobileMenu(false);
+          }
+        });
+      });
+
+      function setActiveFilter(filter) {
+        activeFilter = filter;
+        filterButtons.forEach(b => {
+          const isActive = b.dataset.filter === filter;
+          b.className = isActive
+            ? 'filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#0F172A] text-white transition-colors'
+            : 'filter-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[var(--content)] text-[var(--foreground)] hover:opacity-80 transition-colors';
+        });
+        renderProjects();
+      }
+
+      function openModal(project) {
+        if (project.image) {
+          modalCover.classList.remove('cover-pattern');
+          modalCover.style.background = `linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.72) 100%), url("${project.image}") center/cover no-repeat`;
+        } else {
+          modalCover.classList.add('cover-pattern');
+          modalCover.style.background = project.coverBg;
+        }
+        modalCat.textContent = project.categoryLabel;
+        modalCode.textContent = project.code;
+        modalTitle.textContent = project.title;
+        modalDesc.textContent = project.description;
+        modalAction.href = project.link;
+        modalActionText.textContent = project.actionText;
+        if (project.note) {
+          modalNote.textContent = project.note;
+          modalNote.classList.remove('hidden');
+        } else {
+          modalNote.classList.add('hidden');
+        }
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-cancel').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+      function renderProjects() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = projects.filter(p => {
+          const matchCat = activeFilter === 'all' || p.category === activeFilter;
+          const matchSearch = !q ||
+            p.title.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.categoryLabel.toLowerCase().includes(q) ||
+            p.code.toLowerCase().includes(q);
+          return matchCat && matchSearch;
+        });
+
+        projectCount.textContent = `Menampilkan ${filtered.length} dari ${projects.length} proyek`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
         }
 
-        // 1. DATA 26 PROYEK LENGKAP
-        const projects = [
-            // === A. Aplikasi Web & Dasbor Interaktif ===
-            {
-                title: "Portal Koleksi NotebookLM: RAD PTPM 2026–2030 NTT",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                badge: "BARU",
-                description: "Portal hub navigasi interaktif yang menghimpun 5 modul NotebookLM RAD PTPM 2026–2030 NTT: Masterplan 9 Kab/Kota, Dasbor Eksekutif, Simulator Pembiayaan, Navigator Hexahelix, dan Sistem Peringatan Dini One Health.",
-                link: "portal_koleksi_notebooklm.html",
-                actionText: "Buka Portal",
-                image: "https://placehold.co/600x380/0D9488/FFFFFF?text=Portal+Koleksi+NotebookLM",
-                accent: "from-tosca to-modernPurple"
-            },
-            {
-                title: "LENTERA SIMATA v2",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                badge: "BARU",
-                description: "Aplikasi web berbasis AI terbaru yang dikembangkan di Google AI Studio untuk mendukung layanan dan inovasi digital secara interaktif.",
-                link: "https://lentera-simata-v2-2-1.ai.studio",
-                actionText: "Buka Aplikasi",
-                image: "https://placehold.co/600x380/7C3AED/FFFFFF?text=LENTERA+SIMATA+v2",
-                accent: "from-modernPurple to-tosca"
-            },
-            {
-                title: "Chatbot RPJMD NTT 2025-2029",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                badge: "Unggulan",
-                description: "Aplikasi chatbot AI interaktif untuk menjawab pertanyaan seputar dokumen Rencana Pembangunan Jangka Menengah Daerah Provinsi NTT 2025-2029.",
-                link: "https://chatbot-rpjmd-ntt-2025-2029.vercel.app/",
-                actionText: "Buka Aplikasi",
-                image: "https://placehold.co/600x380/0F172A/FFFFFF?text=Chatbot+RPJMD+NTT",
-                accent: "from-royal to-tosca"
-            },
-            {
-                title: "Kritik & Masukan OVOP",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                badge: "BARU",
-                description: "Platform web interaktif untuk menghimpun kritik, saran, dan masukan masyarakat dalam pengembangan program One Village One Product (OVOP).",
-                link: "https://kritik-ovop.vercel.app/",
-                actionText: "Buka Aplikasi",
-                image: "https://placehold.co/600x380/D97706/FFFFFF?text=Kritik+%26+Masukan+OVOP",
-                accent: "from-amberGold to-orange-500"
-            },
-            {
-                title: "AI Document Assistant",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                description: "Asisten dokumen berbasis AI yang memungkinkan pengguna mengunggah file PDF dan mengajukan pertanyaan terkait isi dokumen secara instan.",
-                link: "https://asisten-dokumen-aman-w9fl.vercel.app/",
-                actionText: "Buka Aplikasi",
-                image: "https://placehold.co/600x380/1E3A8A/FFFFFF?text=AI+Document+Assistant",
-                accent: "from-modernPurple to-royal"
-            },
-            {
-                title: "Dasbor Rencana Aksi Daerah (RAD) NTT",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                description: "Dasbor interaktif untuk pemantauan Rencana Aksi Daerah Provinsi NTT yang menampilkan data dan metrik kinerja program strategis secara visual.",
-                link: "https://dasborradntt.vercel.app/",
-                actionText: "Lihat Dasbor",
-                image: "https://placehold.co/600x380/0D9488/FFFFFF?text=Dasbor+RAD+NTT",
-                accent: "from-tosca to-emerald-600"
-            },
-            {
-                title: "Dasbor Data Dukcapil",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                description: "Dasbor visualisasi statistik kependudukan Dinas Kependudukan dan Pencatatan Sipil, seperti progres perekaman KTP-el dan kepemilikan akta.",
-                link: "https://dasbordukcapil.vercel.app/",
-                actionText: "Lihat Dasbor",
-                image: "https://placehold.co/600x380/0F172A/38BDF8?text=Dasbor+Dukcapil",
-                accent: "from-royal to-sky-600"
-            },
-            {
-                title: "Analisis Komparatif Regulasi RUMIJA",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                description: "Situs analitik yang membandingkan Peraturan Daerah terkait Ruang Milik Jalan (RUMIJA) di Surabaya, Denpasar, dan Kabupaten Badung.",
-                link: "https://analisis-rumija.vercel.app/",
-                actionText: "Buka Situs",
-                image: "https://placehold.co/600x380/1E293B/F59E0B?text=Analisis+RUMIJA",
-                accent: "from-navy to-amberGold"
-            },
-            {
-                title: "Dokumen Digital RPJMD NTT 2025-2029",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                description: "Penyajian dokumen Rencana Pembangunan Jangka Menengah Daerah Provinsi NTT 2025-2029 dalam format web digital yang interaktif dan mudah dijelajahi.",
-                link: "https://rpjmdntt-2025-2029.vercel.app/",
-                actionText: "Buka Dokumen",
-                image: "Dokumen Digital RPJMD NTT.png",
-                fallback: "https://placehold.co/600x380/1E3A8A/FFFFFF?text=Dokumen+Digital+RPJMD+NTT",
-                accent: "from-royal to-tosca"
-            },
-            {
-                title: "Simulasi Penilaian LGD",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                description: "Aplikasi web interaktif untuk simulasi penilaian Leaderless Group Discussion (LGD) sebagai alat bantu asesmen dan seleksi kompetensi.",
-                link: "https://simulasi-penilaian-lgd.vercel.app/",
-                actionText: "Coba Simulasi",
-                image: "https://placehold.co/600x380/7C3AED/FFFFFF?text=Simulasi+Penilaian+LGD",
-                accent: "from-modernPurple to-indigo-600"
-            },
-            {
-                title: "Visualisasi Flowchart Proses PUPR",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                description: "Halaman web interaktif yang memvisualisasikan diagram alir (flowchart) proses dan alur kerja teknis di lingkungan PUPR.",
-                link: "https://flowchartpupr.vercel.app/",
-                actionText: "Lihat Flowchart",
-                image: "https://placehold.co/600x380/0D9488/FFFFFF?text=Flowchart+PUPR",
-                accent: "from-tosca to-royal"
-            },
-            {
-                title: "Aplikasi Calon Sekda SBD",
-                category: "web",
-                categoryLabel: "Aplikasi Web & Dasbor",
-                description: "Halaman web interaktif visi dan misi strategis calon Sekretaris Daerah Kabupaten Sumba Barat Daya untuk mewujudkan Generasi Emas.",
-                link: "https://calon-sekda-sbd.vercel.app/",
-                actionText: "Buka Aplikasi",
-                image: "https://placehold.co/600x380/0F172A/FFFFFF?text=Aplikasi+Calon+Sekda+SBD",
-                accent: "from-navy to-royal"
-            },
+        emptyState.classList.add('hidden');
+        grid.innerHTML = filtered.map((p, idx) => {
+          const realIdx = projects.indexOf(p);
+          const badgeHtml = p.badge
+            ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold tracking-wide shadow-sm ${getBadgeClass(p.badge)}">${p.badge}</span>`
+            : '';
+          const noteDot = p.note
+            ? `<span title="Periksa ketersediaan file PDF di Vercel" class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1.5 align-middle"></span>`
+            : '';
 
-            // === B. Presentasi Digital & Proyek Perubahan ===
-            {
-                title: "GEBER-NTT: Kemandirian Fiskal Infrastruktur",
-                category: "presentasi",
-                categoryLabel: "Presentasi Digital",
-                description: "Proyek perubahan untuk mengatasi infrastruktur jalan di NTT melalui regulasi pemanfaatan Daerah Milik Jalan dan digitalisasi aset berbasis GIS.",
-                link: "https://pupr-beige.vercel.app/",
-                actionText: "Lihat Presentasi",
-                image: "https://placehold.co/600x380/1E3A8A/FCD34D?text=GEBER-NTT+Infrastruktur",
-                accent: "from-royal to-amberGold"
-            },
-            {
-                title: "KEUDA KEREN: Transformasi Keuangan Daerah NTT",
-                category: "presentasi",
-                categoryLabel: "Presentasi Digital",
-                description: "Inisiatif transformasi pengelolaan keuangan daerah dari fokus penyerapan anggaran menjadi penciptaan nilai (value for money) dan transparansi.",
-                link: "https://keuda.vercel.app/",
-                actionText: "Lihat Presentasi",
-                image: "https://placehold.co/600x380/0D9488/FFFFFF?text=KEUDA+KEREN+NTT",
-                accent: "from-tosca to-navy"
-            },
-            {
-                title: "DUKCAPIL MENJANGKAU: Inovasi Layanan Adminduk",
-                category: "presentasi",
-                categoryLabel: "Presentasi Digital",
-                description: "Strategi mengatasi tantangan geografis NTT melalui layanan bergerak 'Jemput Bola Plus' dan kolaborasi pentahelix layanan administrasi kependudukan.",
-                link: "https://dukcapil-omega.vercel.app/",
-                actionText: "Lihat Presentasi",
-                image: "https://placehold.co/600x380/0284C7/FFFFFF?text=DUKCAPIL+MENJANGKAU",
-                accent: "from-sky-600 to-royal"
-            },
-            {
-                title: "Panduan Optimalisasi Aset Daerah (DAMIJA)",
-                category: "presentasi",
-                categoryLabel: "Presentasi Digital",
-                description: "Presentasi interaktif sebagai panduan strategis optimalisasi pemanfaatan aset Daerah Milik Jalan (Damija) di Provinsi NTT.",
-                link: "https://pergubdamija.vercel.app/",
-                actionText: "Lihat Presentasi",
-                image: "5.png",
-                fallback: "https://placehold.co/600x380/0F172A/14B8A6?text=Panduan+DAMIJA+(5.png)",
-                accent: "from-navy to-tosca"
-            },
-            {
-                title: "Proyek 'Optimalisasi Aset' (Drimianto)",
-                category: "presentasi",
-                categoryLabel: "Presentasi Digital",
-                description: "Presentasi proyek perubahan untuk meningkatkan Pendapatan Asli Daerah (PAD) melalui tata kelola dan pemanfaatan aset daerah secara optimal.",
-                link: "https://presentasi-drimianto.vercel.app/",
-                actionText: "Lihat Presentasi",
-                image: "6.png",
-                fallback: "https://placehold.co/600x380/7C3AED/FFFFFF?text=Optimalisasi+Aset+(6.png)",
-                accent: "from-modernPurple to-royal"
-            },
-            {
-                title: "GERMASTA: Konservasi Mata Air NTT",
-                category: "presentasi",
-                categoryLabel: "Presentasi Digital",
-                description: "Gerakan Masyarakat Sadar Mata Air untuk mengatasi kondisi kritis 209 mata air di Provinsi NTT melalui kolaborasi pentahelix.",
-                link: "https://presentasi-konservasi-air.vercel.app/",
-                actionText: "Lihat Presentasi",
-                image: "https://placehold.co/600x380/059669/FFFFFF?text=GERMASTA+Konservasi+Air",
-                accent: "from-emerald-600 to-tosca"
-            },
-            {
-                title: "SIMBINA: Jasa Konstruksi NTT",
-                category: "presentasi",
-                categoryLabel: "Presentasi Digital",
-                description: "Sistem Informasi Manajemen Pembinaan Jasa Konstruksi guna meningkatkan efektivitas pembinaan dan pengawasan konstruksi di Provinsi NTT.",
-                link: "https://presentasi-simbina.vercel.app/",
-                actionText: "Lihat Presentasi",
-                image: "https://placehold.co/600x380/D97706/FFFFFF?text=SIMBINA+NTT",
-                accent: "from-amberGold to-royal"
-            },
-            {
-                title: "Strategi Konservasi Air Tanah Kab. Kupang",
-                category: "presentasi",
-                categoryLabel: "Presentasi Digital",
-                description: "Presentasi strategis mengenai konservasi air tanah di kawasan permukiman dan lahan kering Kabupaten Kupang oleh Dinas Lingkungan Hidup.",
-                link: "https://presentasi-konservasi-air-versi-2.vercel.app/",
-                actionText: "Lihat Presentasi",
-                image: "https://placehold.co/600x380/0D9488/FFFFFF?text=Konservasi+Air+Tanah+Kupang",
-                accent: "from-tosca to-sky-600"
-            },
+          return `
+            <article class="card-lift bg-[var(--card)] rounded-2xl border border-[var(--border)] overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative ${p.image ? 'h-44' : 'h-36 cover-pattern'} p-4 flex flex-col justify-between text-white overflow-hidden" style="background: ${p.image ? `linear-gradient(180deg, rgba(15,23,42,0.10) 0%, rgba(15,23,42,0.78) 100%), url('${p.image}') center/cover no-repeat` : p.coverBg}">
+                  ${p.image ? '' : (customVectorArt[p.code] || getCoverWatermark(p.category))}
+                  <div class="relative z-10 flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/18 backdrop-blur-xs">
+                      ${getCategoryGlyph(p.category)}
+                      <span>${p.categoryLabel}</span>
+                    </span>
+                    ${badgeHtml}
+                  </div>
+                  <div class="relative z-10 font-display font-extrabold text-lg tracking-tight opacity-95">
+                    ${p.code}
+                  </div>
+                </div>
 
-            // === C. Produksi Video & Konten Digital (YouTube) ===
-            {
-                title: "Produksi Video Terbaru (YouTube)",
-                category: "video",
-                categoryLabel: "Produksi Video",
-                badge: "BARU",
-                description: "Konten video terbaru dari kanal YouTube @mudah_diingat yang membahas inovasi, kebijakan publik, dan solusi digital secara visual dan mudah dipahami.",
-                link: "https://youtu.be/l_4cUmWIMIw?si=bK3iD-PQnTSP5dPv",
-                actionText: "Tonton di YouTube",
-                image: "https://img.youtube.com/vi/l_4cUmWIMIw/hqdefault.jpg",
-                fallback: "https://placehold.co/600x380/DC2626/FFFFFF?text=Video+YouTube+Terbaru",
-                accent: "from-red-600 to-rose-700"
-            },
-            {
-                title: "STRATEGI BARU PAD NTT! Komisi IV DPRD Sepakati Ranperda RUED & Utilitas",
-                category: "video",
-                categoryLabel: "Produksi Video",
-                badge: "Video",
-                description: "Komisi IV DPRD Provinsi NTT mengadakan rapat penting bersama mitra kerja (Biro Hukum, Dinas PUPR, ESDM, Perhubungan, Bapperida) membahas Ranperda Usul Prakarsa Propemperda 2026.",
-                link: "https://youtu.be/9my0kQZeKMg",
-                actionText: "Tonton di YouTube",
-                image: "https://img.youtube.com/vi/9my0kQZeKMg/hqdefault.jpg",
-                fallback: "https://placehold.co/600x380/DC2626/FFFFFF?text=YouTube+PAD+NTT",
-                accent: "from-red-600 to-rose-700"
-            },
-            {
-                title: "KMP: Sistem Ekonomi Desa | Mengelola 7 Usaha Koperasi dengan Otomatisasi",
-                category: "video",
-                categoryLabel: "Produksi Video",
-                badge: "Video",
-                description: "Membedah Aplikasi Koperasi Merah Putih (KMP), Sistem Operasi Digital Terpadu untuk Ekonomi Desa/Kelurahan sesuai Standar Akuntansi Kemenkop UKM No 2/2024.",
-                link: "https://www.youtube.com/@mudah_diingat",
-                actionText: "Buka Kanal YouTube",
-                image: "https://placehold.co/600x380/B91C1C/FFFFFF?text=KMP+Sistem+Ekonomi+Desa",
-                accent: "from-red-600 to-amberGold"
-            },
+                <div class="p-5">
+                  <h3 class="font-display font-bold text-base text-[var(--foreground)] leading-snug mb-2 clamp-2">
+                    ${noteDot}${p.title}
+                  </h3>
+                  <p class="text-sm text-[var(--muted-foreground)] leading-relaxed clamp-3">
+                    ${p.description}
+                  </p>
+                </div>
+              </div>
 
-            // === D. Analisis & Riset ===
-            {
-                title: "Panduan Vibe Coding",
-                category: "riset",
-                categoryLabel: "Analisis & Riset",
-                badge: "BARU",
-                description: "Bagaimana jika Anda bisa membangun aplikasi toko online berbasis web atau platform SaaS yang kompleks dalam hitungan menit tanpa harus menghafal satu baris sintaks koding pun?",
-                link: "https://notebooklm.link.google/Lrhyfd0tkrtc",
-                actionText: "Buka Panduan",
-                image: "https://placehold.co/600x380/1E3A8A/FFFFFF?text=Panduan+Vibe+Coding",
-                fallback: "https://placehold.co/600x380/1E3A8A/FFFFFF?text=Panduan+Vibe+Coding",
-                accent: "from-royal to-modernPurple"
-            },
-            {
-                title: "Analisis Komparatif Perda Pemanfaatan Rumija",
-                category: "riset",
-                categoryLabel: "Analisis & Riset",
-                badge: "PDF",
-                description: "Dokumen kajian komparatif Peraturan Daerah tentang pemanfaatan Ruang Milik Jalan (RUMIJA) lintas daerah sebagai referensi kebijakan.",
-                link: "Analisis Komparatif Perda Pemanfaatan Rumija.pdf",
-                actionText: "Buka Dokumen PDF",
-                image: "8.png",
-                fallback: "https://placehold.co/600x380/334155/FFFFFF?text=Kajian+Perda+Rumija+(8.png)",
-                accent: "from-slate-700 to-navy"
-            },
-            {
-                title: "Kajian Pemanfaatan Daerah Milik Jalan oleh Swasta",
-                category: "riset",
-                categoryLabel: "Analisis & Riset",
-                badge: "PDF",
-                description: "Telaah mendalam mengenai peluang, skema kemitraan, dan regulasi pemanfaatan Daerah Milik Jalan oleh pihak swasta untuk infrastruktur publik.",
-                link: "Pemanfaatan Daerah Milik Jalan Swasta.pdf",
-                actionText: "Buka Dokumen PDF",
-                image: "9.png",
-                fallback: "https://placehold.co/600x380/1E293B/F59E0B?text=Kajian+DMJ+Swasta+(9.png)",
-                accent: "from-amberGold to-navy"
-            }
-        ];
+              <div class="px-5 py-3.5 border-t border-[var(--border)] flex items-center justify-between gap-3">
+                <button type="button" data-detail-idx="${realIdx}"
+                        class="detail-btn text-xs font-semibold px-3 py-1.5 rounded-full ${getTagStyle(p.category)} hover:opacity-80 transition-opacity">
+                  Detail
+                </button>
+                <a href="${p.link}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--foreground)] hover:text-[#0D9488] transition-colors">
+                  <span>${p.actionText}</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
 
-        // 2. INISIALISASI SAAT HALAMAN SIAP
-        document.addEventListener('DOMContentLoaded', function () {
-            document.getElementById('year').textContent = new Date().getFullYear();
-
-            const grid = document.getElementById('projects-grid');
-            const emptyState = document.getElementById('empty-state');
-            const projectCount = document.getElementById('project-count');
-            const searchInput = document.getElementById('search-input');
-            const clearSearchBtn = document.getElementById('clear-search');
-            const filterButtons = document.querySelectorAll('.filter-btn');
-            const resetFilterBtn = document.getElementById('reset-filter-btn');
-            const mobileBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-
-            let activeFilter = 'all';
-            let searchQuery = '';
-
-            // Smooth scroll eksplisit untuk semua tombol navigasi
-            document.querySelectorAll('a.nav-link[href^="#"]').forEach(link => {
-                link.addEventListener('click', function (e) {
-                    const targetId = this.getAttribute('href').substring(1);
-                    const targetEl = document.getElementById(targetId);
-                    if (targetEl) {
-                        e.preventDefault();
-                        const yOffset = -80;
-                        const y = targetEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                        window.scrollTo({ top: y, behavior: 'smooth' });
-                        mobileMenu.classList.add('hidden');
-                    }
-                });
-            });
-
-            // Menu Mobile
-            mobileBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-
-            function getCategoryColor(cat) {
-                switch (cat) {
-                    case 'web': return 'bg-royal/10 text-royal';
-                    case 'presentasi': return 'bg-tosca/10 text-tosca';
-                    case 'video': return 'bg-red-500/10 text-red-600';
-                    case 'riset': return 'bg-amberGold/10 text-amberGold';
-                    default: return 'bg-slate-100 text-slate-700';
-                }
-            }
-
-            function getActionIcon(cat) {
-                switch (cat) {
-                    case 'video': return 'play-circle';
-                    case 'riset': return 'file-down';
-                    case 'presentasi': return 'presentation';
-                    default: return 'external-link';
-                }
-            }
-
-            function attachTiltEffect() {
-                document.querySelectorAll('.tilt-card').forEach(card => {
-                    card.onmousemove = (e) => {
-                        const rect = card.getBoundingClientRect();
-                        const x = e.clientX - rect.left;
-                        const y = e.clientY - rect.top;
-                        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5;
-                        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5;
-                        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
-                    };
-                    card.onmouseleave = () => {
-                        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-                    };
-                });
-            }
-
-            function renderProjects() {
-                const q = searchQuery.trim().toLowerCase();
-                const filtered = projects.filter(item => {
-                    const matchCat = activeFilter === 'all' || item.category === activeFilter;
-                    const matchSearch = !q ||
-                        item.title.toLowerCase().includes(q) ||
-                        item.description.toLowerCase().includes(q) ||
-                        item.categoryLabel.toLowerCase().includes(q);
-                    return matchCat && matchSearch;
-                });
-
-                projectCount.textContent = `Menampilkan ${filtered.length} dari ${projects.length} proyek`;
-
-                if (filtered.length === 0) {
-                    grid.innerHTML = '';
-                    emptyState.classList.remove('hidden');
-                    return;
-                }
-
-                emptyState.classList.add('hidden');
-                grid.innerHTML = filtered.map((p) => {
-                    const fallbackUrl = p.fallback || `https://placehold.co/600x380/0F172A/FFFFFF?text=${encodeURIComponent(p.title.slice(0, 20))}`;
-                    const badgeHtml = p.badge
-                        ? `<span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-md ${p.badge === 'BARU' ? 'bg-amberGold text-white' : p.badge === 'Unggulan' ? 'bg-modernPurple text-white' : 'bg-white/95 text-navy'}">${p.badge}</span>`
-                        : '';
-
-                    return `
-                    <article class="tilt-card group bg-white rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col justify-between">
-                        <div>
-                            <div class="relative h-52 overflow-hidden bg-slate-100">
-                                <img src="${p.image}"
-                                     alt="${p.title}"
-                                     loading="lazy"
-                                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                     onerror="this.onerror=null; this.src='${fallbackUrl}';">
-                                <div class="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent opacity-60"></div>
-                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 backdrop-blur-sm text-navy shadow-sm">
-                                    ${p.categoryLabel}
-                                </span>
-                                ${badgeHtml}
-                            </div>
-
-                            <div class="p-6 tilt-card-inner">
-                                <div class="inline-block w-10 h-1 rounded-full bg-gradient-to-r ${p.accent} mb-3"></div>
-                                <h3 class="font-display font-bold text-lg text-navy leading-snug mb-2 group-hover:text-royal transition-colors">
-                                    ${p.title}
-                                </h3>
-                                <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
-                                    ${p.description}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100">
-                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${getCategoryColor(p.category)}">
-                                ${p.category.toUpperCase()}
-                            </span>
-                            <a href="${p.link}" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1.5 text-sm font-bold text-royal hover:text-tosca transition-colors">
-                                ${p.actionText}
-                                <i data-lucide="${getActionIcon(p.category)}" class="w-4 h-4"></i>
-                            </a>
-                        </div>
-                    </article>`;
-                }).join('');
-
-                safeCreateIcons();
-                attachTiltEffect();
-            }
-
-            // Filter Tombol
-            filterButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterButtons.forEach(b => {
-                        b.classList.remove('active', 'bg-navy', 'text-white', 'shadow-sm');
-                        b.classList.add('bg-slate-100', 'text-slate-700');
-                    });
-                    btn.classList.add('active', 'bg-navy', 'text-white', 'shadow-sm');
-                    btn.classList.remove('bg-slate-100', 'text-slate-700');
-                    activeFilter = btn.dataset.filter;
-                    renderProjects();
-                });
-            });
-
-            // Live Search
-            searchInput.addEventListener('input', (e) => {
-                searchQuery = e.target.value;
-                clearSearchBtn.classList.toggle('hidden', !searchQuery);
-                renderProjects();
-            });
-
-            clearSearchBtn.addEventListener('click', () => {
-                searchInput.value = '';
-                searchQuery = '';
-                clearSearchBtn.classList.add('hidden');
-                renderProjects();
-            });
-
-            resetFilterBtn.addEventListener('click', () => {
-                activeFilter = 'all';
-                searchQuery = '';
-                searchInput.value = '';
-                clearSearchBtn.classList.add('hidden');
-                filterButtons[0].click();
-            });
-
-            // Efek Mengetik Otomatis
-            const roles = [
-                "Konsultan Kebijakan Publik",
-                "Pengembang Web",
-                "Analis Digital Pemerintah"
-            ];
-            const typingEl = document.getElementById('typing-text');
-            let roleIndex = 0, charIndex = 0, isDeleting = false;
-
-            function typeLoop() {
-                const currentRole = roles[roleIndex];
-                if (!isDeleting) {
-                    typingEl.textContent = currentRole.substring(0, charIndex + 1);
-                    charIndex++;
-                    if (charIndex === currentRole.length) {
-                        isDeleting = true;
-                        setTimeout(typeLoop, 1800);
-                        return;
-                    }
-                } else {
-                    typingEl.textContent = currentRole.substring(0, charIndex - 1);
-                    charIndex--;
-                    if (charIndex === 0) {
-                        isDeleting = false;
-                        roleIndex = (roleIndex + 1) % roles.length;
-                    }
-                }
-                setTimeout(typeLoop, isDeleting ? 45 : 85);
-            }
-
-            // Partikel Geometris Hero
-            const canvas = document.getElementById('hero-particles');
-            if (canvas && canvas.getContext) {
-                const ctx = canvas.getContext('2d');
-                let particles = [];
-
-                function resizeCanvas() {
-                    canvas.width = canvas.offsetWidth;
-                    canvas.height = canvas.offsetHeight;
-                }
-
-                function initParticles() {
-                    resizeCanvas();
-                    particles = Array.from({ length: 32 }, () => ({
-                        x: Math.random() * canvas.width,
-                        y: Math.random() * canvas.height,
-                        r: Math.random() * 2.5 + 1,
-                        dx: (Math.random() - 0.5) * 0.45,
-                        dy: (Math.random() - 0.5) * 0.45,
-                        color: ['#1E3A8A', '#0D9488', '#7C3AED', '#D97706'][Math.floor(Math.random() * 4)]
-                    }));
-                }
-
-                function animateParticles() {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    for (let i = 0; i < particles.length; i++) {
-                        const p = particles[i];
-                        p.x += p.dx;
-                        p.y += p.dy;
-                        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
-                        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
-
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                        ctx.fillStyle = p.color;
-                        ctx.globalAlpha = 0.45;
-                        ctx.fill();
-
-                        for (let j = i + 1; j < particles.length; j++) {
-                            const p2 = particles[j];
-                            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-                            if (dist < 110) {
-                                ctx.beginPath();
-                                ctx.moveTo(p.x, p.y);
-                                ctx.lineTo(p2.x, p2.y);
-                                ctx.strokeStyle = '#94A3B8';
-                                ctx.globalAlpha = 0.14 * (1 - dist / 110);
-                                ctx.lineWidth = 1;
-                                ctx.stroke();
-                            }
-                        }
-                    }
-                    requestAnimationFrame(animateParticles);
-                }
-
-                window.addEventListener('resize', resizeCanvas);
-                initParticles();
-                animateParticles();
-            }
-
-            // Formulir Kontak
-            const contactForm = document.getElementById('contact-form');
-            const formSuccess = document.getElementById('form-success');
-            const senderName = document.getElementById('sender-name');
-
-            contactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                senderName.textContent = document.getElementById('nama').value.trim();
-                formSuccess.classList.remove('hidden');
-                contactForm.reset();
-                safeCreateIcons();
-            });
-
-            // Jalankan semuanya
-            safeCreateIcons();
-            renderProjects();
-            typeLoop();
+        grid.querySelectorAll('.detail-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openModal(projects[Number(btn.dataset.detailIdx)]);
+          });
         });
-    </script>
+      }
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => setActiveFilter(btn.dataset.filter));
+      });
+
+      document.querySelectorAll('.quick-filter-card').forEach(card => {
+        card.addEventListener('click', () => {
+          setActiveFilter(card.dataset.quickFilter);
+          document.getElementById('portofolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        renderProjects();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        renderProjects();
+      });
+
+      resetFilterBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        setActiveFilter('all');
+      });
+
+      // Form kontak → kirim langsung ke WhatsApp 0851-7248-1940
+      const contactForm = document.getElementById('contact-form');
+      const formSuccess = document.getElementById('form-success');
+      const senderName = document.getElementById('sender-name');
+      const waDirectLink = document.getElementById('wa-direct-link');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nama = document.getElementById('nama').value.trim();
+        const instansi = document.getElementById('instansi').value.trim();
+        const topik = document.getElementById('topik').value;
+        const pesan = document.getElementById('pesan').value.trim();
+
+        const composed = [
+          `Halo Pak Agung, saya ${nama}${instansi ? ` dari ${instansi}` : ''}.`,
+          `Topik: ${topik}`,
+          ``,
+          pesan
+        ].join('\n');
+
+        const waUrl = `https://wa.me/6285172481940?text=${encodeURIComponent(composed)}`;
+        senderName.textContent = nama;
+        waDirectLink.href = waUrl;
+        formSuccess.classList.remove('hidden');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      renderProjects();
+    });
+  </script>
 </body>
 </html>
